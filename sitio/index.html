@@ -65,6 +65,9 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 .st svg{width:27px;height:27px;fill:#fff;stroke:#10202f80;stroke-width:1.6;stroke-linejoin:round;transition:fill .12s}.st .on svg{fill:var(--y);stroke:var(--n)}
 .st span{font-size:.9rem;font-weight:600;line-height:1.1;margin-left:6px;opacity:0;transition:opacity .35s}.st span.see{opacity:1}.st span{white-space:nowrap}.inf{transition:opacity .2s}.fc:has(.see) .inf{opacity:0}
 .fl{position:absolute;inset:auto 0 0;padding:34px max(5vw,16px) 16px;display:flex;justify-content:center;align-items:center;gap:12px;background:linear-gradient(#f4efe400,var(--c) 42%);pointer-events:none}.fl button{pointer-events:auto}
+/* Línea de aceptación: solo aparece junto al botón Enviar. */
+.fl{flex-wrap:wrap}#acp{flex:0 0 100%;margin-top:-4px;text-align:center;text-wrap:balance;font-size:.88rem;line-height:1.3}#acp a{color:#1740b0;font-weight:600;pointer-events:auto}
+#func:has(#send:not([hidden])) #list{padding-bottom:150px;scroll-padding-bottom:150px}#func:has(#send:not([hidden])) #hint{bottom:138px}
 #send{min-height:54px;padding:10px 26px;font-size:1.1rem;box-shadow:0 6px 18px #10202f40}
 #edit{color:var(--c);border-color:#f4efe480;margin-top:12px;min-height:44px;padding:6px 14px;font-size:.95rem}
 .so select{font:600 .92rem Barlow,sans-serif;color:var(--n);min-height:44px;border:1.5px solid var(--n);border-radius:12px;background:transparent;padding:6px 10px;max-width:100%}#send{animation:up .3s ease-out}@keyframes up{from{transform:translateY(70px)}}
@@ -87,7 +90,7 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 <section class="band" id="func" tabindex="-1" style="outline:0" aria-labelledby="ft"><div class="fh"><div><h2 id="ft">¿Qué necesitas primero para tu negocio?</h2><p id="fs" role="status"></p></div></div>
 <div id="list" tabindex="0" aria-label="Funcionalidades"><div id="votes"></div><div id="rank" hidden></div></div>
 <p id="hint" role="status" hidden>Sigue bajando para continuar</p>
-<div class="fl"><button id="send" class="pri" hidden></button><button id="next" aria-label="Ir a la siguiente sección"><span>Saber más</span><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 4v17M5 13.500l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
+<div class="fl"><button id="send" class="pri" aria-describedby="acp" hidden></button><button id="next" aria-label="Ir a la siguiente sección"><span>Saber más</span><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 4v17M5 13.500l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p id="acp" hidden>Al enviar, aceptas que relacionemos tu visita con tus respuestas, según nuestra <a href="https://yadas.co/terms-and-conditions#politica-de-tratamiento-de-datos" target="_blank" rel="noopener">política de datos</a>.</p></div></section>
 
 <style>
 #op{background:var(--t)}#op .in{display:grid;gap:28px}@media(min-width:860px){#op .in:has(>.quiz:not([hidden])){grid-template-columns:1fr 1.5fr}}
@@ -116,17 +119,18 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 <label for="lt">Teléfono o WhatsApp<input id="lt" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
 <label for="lb">Nombre del negocio<input id="lb" name="organization" autocomplete="organization" maxlength="100"></label></div>
 <fieldset><legend>Tipo de negocio</legend><div id="ty"></div></fieldset>
-<label class="ck" for="lc"><input id="lc" type="checkbox"><span id="lct">Autorizo a YADAS WT a usar estos datos para contactarme sobre esta iniciativa de software, según su <a id="lp" href="https://yadas.co/terms-and-conditions#politica-de-tratamiento-de-datos" target="_blank" rel="noopener">política de tratamiento de datos</a>.</span></label>
+<label class="ck" for="lc"><input id="lc" type="checkbox"><span id="lct">Autorizo a YADAS WT a usar estos datos, junto con mi visita y mis respuestas, para contactarme sobre esta iniciativa de software, según su <a id="lp" href="https://yadas.co/terms-and-conditions#politica-de-tratamiento-de-datos" target="_blank" rel="noopener">política de tratamiento de datos</a>.</span></label>
 <p id="le" role="alert"></p><div class="lb"><button type="button" id="lno">Ahora no</button><button class="pri" id="ls">Enviar</button></div></form><div class="quiz" id="quiz" tabindex="-1" aria-live="polite"></div></div></section>
 
 <style>
-details{border-bottom:2px solid #10202f22}summary{padding:16px 0;font-weight:600;font-size:1.1rem;cursor:pointer}details p{padding-bottom:18px;max-width:44em}
+details{border-bottom:2px solid #10202f22}summary{padding:16px 0;font-weight:600;font-size:1.1rem;cursor:pointer}details p{padding-bottom:18px;max-width:44em}#ret{margin-bottom:18px}#rem{overflow-wrap:anywhere}
 footer{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 </style>
 <section class="band"><div class="in"><h2 style="margin-bottom:14px">Preguntas frecuentes</h2>
 <details><summary>¿Ya puedo comprar el software?</summary><p>No. La iniciativa está en validación.</p></details>
 <details><summary>¿Quién la respalda?</summary><p>Es una iniciativa respaldada por YADAS WT.</p></details>
 <details><summary>¿Tendría que comprarle solo a YADAS?</summary><p>La propuesta contempla libertad para comprar a otros proveedores.</p></details>
+<details><summary>¿Qué pasa con mis datos?</summary><p>Medimos las visitas sin identificarte. Si envías tu calificación o nos dejas tus datos, relacionamos tu visita con tus respuestas para entender qué necesita cada negocio. Puedes retirar esa autorización cuando quieras.</p><p id="rem" role="status" hidden></p><button id="ret" hidden>Retirar mi autorización</button></details>
 <footer><p>Software en evaluación. Todavía no está disponible para contratación.</p><button id="again">Volver a ver el video</button></footer></div></section>
 
 <style>
@@ -155,16 +159,25 @@ if(location.hash=='#prueba')S.test=true;const ref=(new URLSearchParams(location.
 const post=async(event,props,keep,id=S.id)=>{if(!ON)return false;const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{return(await fetch(CFG.host.replace(/\/$/,'')+'/i/v0/e/',{method:'POST',keepalive:!!keep,signal:c.signal,headers:{'Content-Type':keep?'text/plain':'application/json'},body:JSON.stringify({api_key:CFG.token,event,distinct_id:id,properties:{$process_person_profile:false,$geoip_disable:true,entorno:S.test?'prueba':'real',version:CFG.version||'1',...props}})})).ok}catch(e){return false}finally{clearTimeout(t)}};
 // Votos y encuesta conservan su identificador al editarse, para que PostHog cuente una sola respuesta por persona. Cada contacto es un envío nuevo.
 const envio=k=>{if(k=='contacto')return uid();S.e=S.e||{};if(!S.e[k]){S.e[k]=uid();save()}return S.e[k]};
-const survey=(k,resp,props,keep)=>post('survey sent',{$survey_id:ENC[k],$survey_submission_id:envio(k),$survey_response:resp,invitacion:S.ref||null,...props},keep);
-// El recorrido se mide en todas las visitas sin reconocer a la persona: usa un identificador al azar que cambia en cada visita, no se guarda
-// en el dispositivo y no se envía con los votos, la encuesta ni el contacto. Tampoco lleva el código de invitación, que señala a una empresa.
-const VISITA=uid(),equipo=matchMedia('(pointer:coarse)').matches?(Math.min(screen.width,screen.height)<600?'Celular':'Tableta'):'Computador';
+const survey=(k,resp,props,keep)=>post('survey sent',{$survey_id:ENC[k],$survey_submission_id:envio(k),$survey_response:resp,invitacion:S.ref||null,visita:S.con?VISITA:null,...props},keep);
+// El recorrido se mide en todas las visitas sin reconocer a la persona: usa un identificador al azar que cambia en cada visita y no se guarda
+// en el dispositivo. Tampoco lleva el código de invitación, que señala a una empresa.
+let VISITA=uid();const equipo=matchMedia('(pointer:coarse)').matches?(Math.min(screen.width,screen.height)<600?'Celular':'Tableta'):'Computador';
 // Canal: primero ?utm_source=, luego la invitación y, si no hay, el sitio de origen. WhatsApp no informa el origen: su enlace necesita utm_source.
 const canal=(()=>{const u=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30);let h='';try{h=new URL(document.referrer).hostname}catch(e){}if(h==location.hostname)h='';
 const c=[['whatsapp','WhatsApp'],['facebook','Facebook'],['instagram','Instagram'],['linkedin','LinkedIn'],['tiktok','TikTok'],['youtube','YouTube'],['google','Google']].find(([k])=>(u||(ref?'':h)).includes(k));return c?c[1]:u||(ref?'Invitación':h||'Directo o sin identificar')})();
-// Quien respondió "No" al aviso anterior sigue sin medirse.
-const ev=(n,p={},keep)=>{if(S.med!==false)post(n,{visita:VISITA,dispositivo:equipo,canal,...p},keep,VISITA)};
-$('av').hidden=!!S.av;$('avx').onclick=()=>{S.av=1;save();$('av').hidden=true};
+// Autorización (S.con): solo existe desde que la persona envía su calificación o autoriza al dejar sus datos. Desde ahí el recorrido lleva
+// "persona", el mismo identificador de sus respuestas, y las respuestas llevan "visita". Sin autorización, ninguno de los dos se envía.
+// Si cambia un texto de aceptación, cambia aquí su versión.
+const TEXTOS={votar:'votar-1',contacto:'contacto-1'},acepta=(k,el)=>({autoriza:true,autorizacion_accion:k,autorizacion_version:TEXTOS[k],autorizacion_texto:el.textContent.trim(),autorizacion_fecha:new Date().toISOString(),politica:el.querySelector('a').href});
+const autoriza=a=>{S.con=a;delete S.baja;save();$('av').hidden=true;verRetiro()},verRetiro=()=>{$('ret').hidden=!S.con;if(S.con)$('rem').hidden=true};
+// Al retirarla, la visita sigue con otro identificador, para que lo que venga después no quede unido a la persona. Si el aviso no llega, se reintenta al volver.
+const retiro=async()=>{if(S.baja&&await post('consent_withdrawn',S.baja)){delete S.baja;save()}};
+$('ret').onclick=()=>{S.baja={autorizacion_version:S.con.autorizacion_version,autorizacion_fecha:S.con.autorizacion_fecha,retiro_fecha:new Date().toISOString()};delete S.con;VISITA=uid();save();verRetiro();$('rem').hidden=false;$('rem').textContent='Listo. Desde ahora no relacionamos tu visita con tus respuestas. Para pedir que borremos lo ya guardado, usa los canales de la política de datos e incluye este código: '+S.id;retiro()};
+verRetiro();retiro();
+// Quien respondió "No" al aviso anterior sigue sin medirse, salvo que después dé su autorización.
+const ev=(n,p={},keep)=>{if(S.med!==false||S.con)post(n,{visita:VISITA,dispositivo:equipo,canal,...(S.con?{persona:S.id}:{}),...p},keep,VISITA)};
+$('av').hidden=!!(S.av||S.con);$('avx').onclick=()=>{S.av=1;save();$('av').hidden=true};
 ev('landing_viewed');
 // Video
 let tick;const stopCd=()=>{clearInterval(tick);$('cd').hidden=true};
@@ -245,7 +258,7 @@ S.r=S.r&&typeof S.r=='object'?S.r:{};S.a=S.a&&typeof S.a=='object'?S.a:{};let se
 $('votes').innerHTML=S.o.map(by).map(f=>`<article class="fc" data-id="${f.id}">${icon(f)}<h3>${f.t}</h3><button class="inf" data-i="${f.id}" aria-label="Ver información: ${f.t}"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 12v6.500M13 7.500v.1" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button><div class="st" role="group" aria-label="Califica: ${f.t}">${[1,2,3,4,5].map(n=>`<button data-v="${n}" aria-label="${n} de 5: ${LV[n]}">${STAR}</button>`).join('')}<span aria-live="polite"></span></div></article>`).join('');
 const nr=()=>Object.keys(S.r).length;
 const paint=()=>{document.querySelectorAll('.fc').forEach(c=>{const r=S.r[c.dataset.id]||0;c.querySelectorAll('.st button').forEach(b=>{b.classList.toggle('on',b.dataset.v<=r);b.setAttribute('aria-pressed',r==b.dataset.v)})});
-$('votes').hidden=sent;$('rank').hidden=!sent;$('next').classList.toggle('more',sent);$('next').setAttribute('aria-label',sent?'Saber más':'Ir a la siguiente sección');$('send').hidden=sent||!nr();$('send').disabled=busy;document.querySelectorAll('#yn button').forEach(b=>b.setAttribute('aria-pressed',S.a.int==b.dataset.y));$('send').textContent=busy?'Enviando…':`Enviar (${nr()})`;
+$('votes').hidden=sent;$('rank').hidden=!sent;$('next').classList.toggle('more',sent);$('next').setAttribute('aria-label',sent?'Saber más':'Ir a la siguiente sección');$('send').hidden=$('acp').hidden=sent||!nr();$('send').disabled=busy;document.querySelectorAll('#yn button').forEach(b=>b.setAttribute('aria-pressed',S.a.int==b.dataset.y));$('send').textContent=busy?'Enviando…':`Enviar (${nr()})`;
 $('ft').textContent=sent?'Así va la votación':'¿Qué necesitas primero para tu negocio?';if(!sent)$('fs').textContent='1 estrella: no me interesa. 5: indispensable. Tócala de nuevo para borrar.'};
 $('votes').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.i){const f=by(b.dataset.i);$('dt').textContent=f.t;$('dd').textContent=f.d;$('di').innerHTML=f.a;$('dlg').showModal();return}
 const id=b.closest('.fc').dataset.id,n=+b.dataset.v;if(S.r[id]==n)delete S.r[id];else S.r[id]=n;save();paint();
@@ -273,11 +286,12 @@ $('rank').innerHTML=(best?`<div class="sum">${ok&&n>1?(kind?`Lo que más necesit
 $('rank').onclick=e=>{if(e.target.id=='edit'){sent=false;paint();$('list').scrollTop=0;return}const k=e.target.dataset.s;if(k&&last){by2=k;show(...last);$('rank').querySelector(`[data-s="${k}"]`).focus()}};
 $('rank').onchange=e=>{if(e.target.id=='kind'){kind=e.target.value;show(...last);$('kind')?.focus()}};
 const results=async()=>{sent=true;show(null,false);paint();if(!ON||S.test)return;$('fs').textContent='Cargando resultados…';try{const D=await load();if(sent)show(D,D.general.n>0)}catch(e){if(sent)$('fs').textContent='Recibimos tu calificación. Los resultados de todos no están disponibles en este momento.'}};
-const vote=async()=>{const h={t:Date.now(),r:{...S.r},k:S.t||''},ok=await survey('votos',Object.entries(S.r).map(([k,x])=>by(k).t+': '+x).join('; '),{votos:JSON.stringify(S.r),orden:S.o.join(','),tipo:S.t||''});if(ok){S.h=[...(S.h||[]),h].slice(-10);save()}return ok};
+// La autorización viaja dentro del mismo envío del voto, así cada voto lleva su propia prueba. Un reenvío automático repite la que ya existía.
+const vote=async(con=S.con)=>{const h={t:Date.now(),r:{...S.r},k:S.t||''},ok=await survey('votos',Object.entries(S.r).map(([k,x])=>by(k).t+': '+x).join('; '),{votos:JSON.stringify(S.r),orden:S.o.join(','),tipo:S.t||'',...(con?{...con,visita:VISITA}:{})});if(ok){if(con)autoriza(con);S.h=[...(S.h||[]),h].slice(-10);save()}return ok};
 $('tpo').innerHTML=[...KIND,'Prefiero no decirlo'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
 let tpDone;$('tpo').onclick=e=>{const k=e.target.dataset.k;if(!k)return;S.t=KIND.includes(k)?k:'';save();$('tp').close()};$('tp').onclose=()=>tpDone?.();
 const askKind=()=>{$('tp').showModal();return new Promise(r=>tpDone=r)};
-$('send').onclick=async()=>{if(busy||!nr())return;if(S.t===undefined)await askKind();if(S.t===undefined)return;busy=true;paint();const ok=await vote();busy=false;
+$('send').onclick=async()=>{if(busy||!nr())return;const con=acepta('votar',$('acp'));if(S.t===undefined)await askKind();if(S.t===undefined)return;busy=true;paint();const ok=await vote(con);busy=false;
 if(ON&&!ok){paint();$('fs').textContent='No pudimos enviar tu calificación. Revisa tu conexión o desactiva el bloqueador de anuncios e intenta de nuevo.';return}
 ev('features_voted',{cantidad:nr()});S.sent=ok?'ph':'local';save();$('list').scrollTop=0;await results();$('func').focus({preventScroll:true})};
 paint();if(sent)results();
@@ -331,9 +345,9 @@ const W={notificar:$('w1').checked,piloto:$('w2').checked,contactar:$('w3').chec
 if(!$('ln').value.trim())return bad('Escribe tu nombre.',$('ln'));if(tel.replace(/\D/g,'').length<10||tel.length>16)return bad('Revisa el teléfono: debe tener al menos 10 números.',$('lt'));
 if(!$('lb').value.trim())return bad('Escribe el nombre de tu negocio.',$('lb'));const t=$('lf').querySelector('[name=ty]:checked');if(!t)return bad('Elige el tipo de negocio.',$('ty').querySelector('input'));
 if(!$('lc').checked)return bad('Marca la autorización para poder contactarte.',$('lc'));
-$('ls').disabled=true;$('ls').textContent='Enviando…';const ok=await survey('contacto',Object.entries({notificar:'Quiere ser notificado',piloto:'Quiere participar en el piloto',contactar:'Quiere que lo contacten'}).filter(([k])=>W[k]).map(x=>x[1]).join('; '),{nombre:$('ln').value.trim(),telefono:tel,negocio:$('lb').value.trim(),tipo:t.value,quiere_notificacion:W.notificar,quiere_piloto:W.piloto,quiere_contacto:W.contactar,autoriza:true,autorizacion_texto:$('lct').textContent.trim(),politica:$('lp').href});
+const con=acepta('contacto',$('lct'));$('ls').disabled=true;$('ls').textContent='Enviando…';const ok=await survey('contacto',Object.entries({notificar:'Quiere ser notificado',piloto:'Quiere participar en el piloto',contactar:'Quiere que lo contacten'}).filter(([k])=>W[k]).map(x=>x[1]).join('; '),{nombre:$('ln').value.trim(),telefono:tel,negocio:$('lb').value.trim(),tipo:t.value,quiere_notificacion:W.notificar,quiere_piloto:W.piloto,quiere_contacto:W.contactar,...con,visita:VISITA});
 const free=()=>{$('ls').disabled=false;$('ls').textContent='Enviar'};if(!ok){free();return bad(''+(ON?'No pudimos enviar tus datos. Revisa tu conexión o desactiva el bloqueador de anuncios e intenta de nuevo.':'Versión de prueba: tus datos no se enviaron.')+'',$('ls'))}
-const newKind=S.t!==t.value;S.lead=true;S.t=t.value;save();ev('contact_left');if(newKind&&S.sent=='ph')vote();free();$('lf').reset();const was=form;form=false;quiz();if(was)go()};
+const newKind=S.t!==t.value;S.lead=true;S.t=t.value;save();if(!S.con)autoriza(con);ev('contact_left');if(newKind&&S.sent=='ph')vote();free();$('lf').reset();const was=form;form=false;quiz();if(was)go()};
 
 }
 </script></body></html>
