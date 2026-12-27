@@ -20,7 +20,7 @@ Mientras `config.js` esté vacío, la página funciona en modo de prueba y no en
 
 ## 1. PostHog
 
-Hecho el 2026-12-27: los pasos 1 a 4 (proyecto 849868, Estados Unidos) y `sitio/config.js`. Falta el paso 5 y guardar la clave como secreto `POSTHOG_KEY` en GitHub; sin ella los votos se guardan, pero la página no muestra los resultados de todos.
+Hecho el 2026-12-27: los cinco pasos (proyecto 849868, Estados Unidos), `sitio/config.js` y el secreto `POSTHOG_KEY` en GitHub.
 
 1. Crea la cuenta y un proyecto. Anota la región (Estados Unidos o Europa), el **Project token** (`phc_...`) y el **Project ID**.
 2. En la configuración del proyecto, activa la opción para descartar la dirección IP de los visitantes.
