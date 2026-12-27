@@ -152,11 +152,13 @@ let S={};try{S=JSON.parse(localStorage.erp3||'{}')}catch(e){}
 const save=()=>{try{localStorage.erp3=JSON.stringify(S)}catch(e){}};
 // Medición y guardado en PostHog, sin su librería: no hay captura automática, grabación ni cookies.
 const CFG=self.LANDING||{},ENC=CFG.encuestas||{},ON=!!(CFG.token&&ENC.votos&&ENC.encuesta&&ENC.contacto);
-if(!S.id)S.id=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);if(!S.id)S.id=uid();
 if(location.hash=='#prueba')S.test=true;const ref=(new URLSearchParams(location.search).get('e')||'').replace(/[^\w-]/g,'').slice(0,40);if(ref)S.ref=ref;save();
 // Devuelve true solo si PostHog confirmó que recibió el evento.
 const post=async(event,props,keep)=>{if(!ON)return false;const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{return(await fetch(CFG.host.replace(/\/$/,'')+'/i/v0/e/',{method:'POST',keepalive:!!keep,signal:c.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:CFG.token,event,distinct_id:S.id,properties:{$process_person_profile:false,$geoip_disable:true,entorno:S.test?'prueba':'real',version:CFG.version||'1',invitacion:S.ref||null,...props}})})).ok}catch(e){return false}finally{clearTimeout(t)}};
-const survey=(k,resp,props,keep)=>post('survey sent',{$survey_id:ENC[k],$survey_response:resp,...props},keep);
+// Votos y encuesta conservan su identificador al editarse, para que PostHog cuente una sola respuesta por persona. Cada contacto es un envío nuevo.
+const envio=k=>{if(k=='contacto')return uid();S.e=S.e||{};if(!S.e[k]){S.e[k]=uid();save()}return S.e[k]};
+const survey=(k,resp,props,keep)=>post('survey sent',{$survey_id:ENC[k],$survey_submission_id:envio(k),$survey_response:resp,...props},keep);
 // Los eventos del recorrido esperan la respuesta al aviso; sin permiso no se envían.
 let queue=[];const ev=(n,p={})=>{if(S.med===true)post(n,p);else if(S.med===undefined)queue.push([n,p])};
 $('av').hidden=S.med!==undefined;$('av').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.med=m=='1';save();$('av').hidden=true;if(S.med)queue.forEach(q=>post(...q));queue=[]};
