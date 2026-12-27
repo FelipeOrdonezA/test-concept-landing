@@ -1,0 +1,66 @@
+# Landing: historia de Carlos
+
+Página estática para GitHub Pages. Los votos, la encuesta y los contactos se guardan en PostHog.
+
+| Archivo | Para qué sirve |
+|---|---|
+| `sitio/index.html` | La landing |
+| `sitio/config.js` | Datos públicos de PostHog: token, número de proyecto e IDs de las encuestas |
+| `scripts/resultados.mjs` | Consulta los votos y escribe `resultados.json`, solo con conteos |
+| `.github/workflows/publicar.yml` | Publica la página y actualiza los resultados cada 15 minutos, aproximadamente |
+
+Mientras `config.js` esté vacío, la página funciona en modo de prueba y no envía nada.
+
+## Antes de publicar
+
+- [x] Audio del video generado con el plan Starter de ElevenLabs, que incluye licencia comercial. Este repositorio es público y contiene el video.
+- [ ] Política de datos de YADAS actualizada: medición de la página, encuestas, contacto comercial y uso de PostHog como proveedor.
+- [ ] Datos de la bujía del video confirmados con el catálogo.
+- [ ] Autorización interna de Yadas para el estudio y el uso de la marca.
+
+## 1. PostHog
+
+1. Crea la cuenta y un proyecto. Anota la región (Estados Unidos o Europa), el **Project token** (`phc_...`) y el **Project ID**.
+2. En la configuración del proyecto, activa la opción para descartar la dirección IP de los visitantes.
+3. Crea tres encuestas con presentación **API**, cada una con una sola pregunta de texto abierto, y lánzalas:
+   - Votos
+   - Encuesta
+   - Contacto
+4. Copia el ID de cada una. Está en la dirección de la página de la encuesta.
+5. Crea una **Personal API key** solo con el permiso **Query: Read** y limitada a este proyecto. Empieza por `phx_`.
+
+La captura automática y la grabación no aplican: la página no carga la librería de PostHog.
+
+## 2. GitHub
+
+1. Crea un repositorio público y sube todo el contenido, incluida la carpeta `.github`.
+2. Completa `sitio/config.js`. Esos datos pueden ser públicos.
+3. En **Settings > Secrets and variables > Actions**, crea el secreto `POSTHOG_KEY` con la clave `phx_...`. **Nunca la escribas en un archivo.**
+4. En **Settings > Pages**, elige **GitHub Actions** como origen.
+5. En **Actions**, ejecuta "Publicar landing y resultados".
+
+## 3. Prueba
+
+Abre la página con `#prueba` al final de la dirección, vota, responde la encuesta y deja un contacto. En PostHog deben aparecer tres eventos `survey sent` con `entorno = prueba`. Las pruebas no cuentan en los resultados. Ese dispositivo queda marcado como prueba; para votar de verdad, usa otro o borra los datos del sitio.
+
+## Qué se guarda
+
+**Encuestas** (evento `survey sent`), siempre que la persona pulsa enviar o responde:
+
+- Votos: `votos`, `orden`, `tipo`
+- Encuesta: `enc_int`, `enc_why`, `enc_price`, `enc_sis`, `enc_sat`, `enc_mig`, `enc_nube`, `enc_conf`, `enc_tam`, `completa`
+- Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`, `autoriza` y el texto aceptado
+
+**Recorrido**, solo si la persona acepta la medición: `landing_viewed`, `video_played`, `video_completed`, `video_skipped`, `features_voted`, `software_interest`, `software_rejected`, `contact_left`.
+
+Cuenta siempre el último envío de cada `distinct_id`. Una persona que edita su voto genera más de un evento.
+
+**Invitaciones:** agrega `?e=CODIGO` al enlace para saber qué empresa entró. Usa un código al azar, nunca el NIT, el nombre ni el teléfono.
+
+## Límites que debes conocer
+
+- Los resultados pueden tardar más de 15 minutos: GitHub no garantiza la hora de las tareas programadas.
+- GitHub apaga las tareas programadas tras 60 días sin actividad en el repositorio.
+- Cada tipo de negocio aparece en el filtro solo desde 5 personas, para no revelar respuestas individuales.
+- El token es público, así que alguien podría enviar votos falsos. Revisa los datos antes de tomar decisiones.
+- La clave `phx_` puede leer todo el proyecto, incluidos los contactos. Si se filtra, elimínala de inmediato en PostHog.

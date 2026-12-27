@@ -1,0 +1,42 @@
+name: Publicar landing y resultados
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *' # cada 15 minutos; se evita la hora en punto, cuando hay más demoras
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+      - id: datos
+        name: Calcular resultados
+        run: node scripts/resultados.mjs
+        env:
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+          SITIO_URL: ${{ steps.pages.outputs.base_url }}
+          EVENTO: ${{ github.event_name }}
+      - if: steps.datos.outputs.publicar == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - if: steps.datos.outputs.publicar == 'true'
+        id: deploy
+        uses: actions/deploy-pages@v4

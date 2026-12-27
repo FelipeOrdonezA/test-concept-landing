@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software especializado para negocios de autopartes</title>
+<meta name="description" content="Una iniciativa respaldada por YADAS WT, en validación. Mira la historia de Carlos y dinos qué necesitas primero para tu negocio de autopartes.">
+<meta property="og:title" content="¿Qué necesitas primero para tu negocio de autopartes?"><meta property="og:description" content="Mira la historia de Carlos y ayúdanos a decidir qué diseñar primero."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310202f'/%3E%3Cpath d='M9 9h14v14H9z' fill='%23ffc45c'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--n:#10202f;--n2:#1c3a55;--c:#f4efe4;--y:#ffc45c;--t:#72d5c3;--k:#f08a6c;--b:#6e9ee8}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--c);color:var(--n);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(2.1rem,6vw,3.1rem)}h3{font-size:1.65rem}p{margin:0}
+.band{padding:clamp(44px,7vw,84px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+button,input{font:600 1rem/1.25 Barlow,sans-serif;color:var(--n);min-height:46px;border-radius:12px}
+button{border:2px solid var(--n);background:transparent;padding:10px 18px;cursor:pointer}button:active{transform:scale(.97)}
+.pri{background:var(--y);border-color:var(--y)}button[aria-pressed=true]{background:var(--n);border-color:var(--n);color:var(--c)}
+:focus-visible{outline:3px solid #1740b0;outline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-snap-stop:always}
+.band{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center}.band>.in{width:100%}
+</style></head><body>
+
+<style>
+#hero{background:var(--n);color:var(--c);height:100vh;height:100svh;min-height:540px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.vid{position:relative;display:flex;justify-content:center;overflow:hidden}.vid video{height:100%;width:100%;object-fit:contain;display:block}
+.vid button{position:absolute;right:16px;bottom:16px;background:var(--c);border-color:var(--c)}
+#play{inset:0;margin:auto;width:190px;height:54px}
+#cd{inset:0;margin:auto;width:168px;height:168px;border-radius:50%;padding:12px;background:var(--y);border-color:var(--y);box-shadow:0 0 0 200vmax #0b1723b3}
+#cd span{display:block}#cdn{font:700 5rem/.95 'Barlow Condensed',Impact,sans-serif}#cdn.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(1.5);opacity:0}}
+#cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(94%,400px);background:#0b1723e6;border-radius:12px;padding:8px 14px;text-align:center;font-weight:600;font-size:1.02rem;line-height:1.3}#av{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;max-width:560px}#av p{font-size:.85rem;line-height:1.3;color:#dfe6ea}#av a{color:var(--y)}#av button{min-height:44px;padding:6px 12px;font-size:.9rem;color:var(--c);border-color:#f4efe499}
+.bt{display:flex;flex-wrap:wrap;gap:10px}.bt button{flex:1 1 140px}#snd{background:var(--c);border-color:var(--c)}
+#pg{--p:0%;--tr:linear-gradient(90deg,var(--y) var(--p),#ffffff40 var(--p));-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;min-height:0;margin:-8px 0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:none}
+#pg::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--tr)}#pg::-moz-range-track{height:6px;border-radius:3px;background:var(--tr)}
+#pg::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:0;border-radius:50%;background:var(--y)}#pg::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--y)}
+#pg:focus-visible{outline-color:var(--c)}
+.side{padding:12px 18px 16px;display:grid;gap:10px}.side h1,.side .ex{display:none}.side small{font-size:.85rem;line-height:1.35;color:#c9d3da}
+@media(min-width:860px){#hero{grid-template:minmax(0,1fr)/minmax(0,1.05fr) minmax(0,1fr)}.vid{order:2;background:#0b1723}
+.side{align-content:center;gap:22px;padding:6vw max(4vw,40px) 6vw max(5vw,calc((100vw - 1120px)/2))}.side h1,.side .ex{display:block}.side h1{font-size:clamp(2.6rem,4.4vw,4rem)}.side .ex{font-size:1.2rem;max-width:32em}.bt{max-width:400px}.side small{font-size:.95rem}}
+</style>
+<header id="hero">
+<div class="vid"><video id="v" src="video.mp4" poster="poster.jpg" playsinline muted preload="auto" aria-label="Video narrado: un día en el negocio de autopartes de Carlos"></video><button id="play" hidden>Reproducir video</button><button id="cd" aria-label="Ir a la votación" hidden><span id="cdn">3</span><span>Votar</span></button><p id="cap" aria-hidden="true" hidden></p></div>
+<div class="side"><p class="ex" style="font-weight:600">Software ERP Especializado para negocios de autopartes</p>
+<h1>¿Y si existiera un software diseñado específicamente para los desafíos de tu negocio de autopartes?</h1>
+<input type="range" id="pg" min="0" max="133.6" step="0.1" value="0" autocomplete="off" aria-label="Adelantar o devolver el video">
+<div id="av" role="region" aria-label="Aviso de medición" hidden><p>¿Nos permites medir cómo se usa esta página? Por ejemplo, si ves el video. No grabamos tu pantalla. <a href="https://yadas.co/terms-and-conditions#politica-de-tratamiento-de-datos" target="_blank" rel="noopener">Política de datos</a></p><button data-m="1">Aceptar</button><button data-m="0">No</button></div>
+<div class="bt"><button id="snd" hidden>Activar sonido</button><button class="pri" id="skip">Saltar video</button></div>
+<small>Una iniciativa respaldada por YADAS WT. Actualmente en validación.</small></div>
+</header>
+
+<style>
+#func{display:grid;grid-template-rows:auto minmax(0,1fr);align-content:stretch;height:100vh;height:100svh;min-height:0;padding:0;position:relative;overflow:hidden;background:var(--c)}
+.fh{padding:18px max(5vw,16px) 12px}.fh>div{max-width:1240px;margin:auto}.fh h2{font-size:clamp(1.9rem,4.6vw,2.9rem)}.fh p{margin-top:6px;line-height:1.35}
+#list{overflow-y:auto;overscroll-behavior:contain;padding:4px max(5vw,16px) 104px;scroll-padding:8px 0 104px}#list>*{max-width:1240px;margin-inline:auto}
+#votes{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.fc{background:#fff;border-radius:14px;padding:7px 4px 3px 10px;display:grid;grid-template-columns:40px minmax(0,1fr) 44px;gap:0 10px;align-items:center}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--c);display:block}
+.fc .ic{grid-row:1/3}.fc h3,.rk h3{font:600 1.05rem/1.2 Barlow,sans-serif}
+.inf{grid-column:3;grid-row:1/3;width:44px;min-height:44px;padding:0;border-radius:50%;border-color:transparent;display:grid;place-items:center}
+.st{display:flex;align-items:center;margin-left:-7px}.st button{flex:none;width:37px;min-height:40px;padding:0;border:0;border-radius:8px;display:grid;place-items:center;background:none}
+.st svg{width:27px;height:27px;fill:#fff;stroke:#10202f80;stroke-width:1.6;stroke-linejoin:round;transition:fill .12s}.st .on svg{fill:var(--y);stroke:var(--n)}
+.st span{font-size:.9rem;font-weight:600;line-height:1.1;margin-left:6px;opacity:0;transition:opacity .35s}.st span.see{opacity:1}.st span{white-space:nowrap}.inf{transition:opacity .2s}.fc:has(.see) .inf{opacity:0}
+.fl{position:absolute;inset:auto 0 0;padding:34px max(5vw,16px) 16px;display:flex;justify-content:center;align-items:center;gap:12px;background:linear-gradient(#f4efe400,var(--c) 42%);pointer-events:none}.fl button{pointer-events:auto}
+#send{min-height:54px;padding:10px 26px;font-size:1.1rem;box-shadow:0 6px 18px #10202f40}
+#ask{pointer-events:auto;background:var(--n);color:var(--c);border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px #10202f40}#ask b{line-height:1.2;margin-right:4px}#ask button{min-width:58px;padding:8px 12px}#ask button:last-child{color:var(--c);border-color:var(--c)}
+#edit{color:var(--c);border-color:#f4efe480;margin-top:12px;min-height:44px;padding:6px 14px;font-size:.95rem}
+.so select{font:600 .92rem Barlow,sans-serif;color:var(--n);min-height:44px;border:1.5px solid var(--n);border-radius:12px;background:transparent;padding:6px 10px;max-width:100%}#send{animation:up .3s ease-out}@keyframes up{from{transform:translateY(70px)}}
+#next{width:54px;height:54px;padding:0;border-radius:50%;background:var(--n);color:var(--c);display:grid;place-items:center;flex:none}
+#hint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:88%;background:var(--n);color:var(--c);border-radius:12px;padding:10px 16px;text-align:center;font-weight:600;line-height:1.3}
+#rank{max-width:860px!important}
+.sum{background:var(--n);color:var(--c);border-radius:16px;padding:16px 18px;margin-bottom:12px}.sum b{font:700 1.7rem/1.1 'Barlow Condensed',Impact,sans-serif;display:block;margin:2px 0 6px;text-wrap:balance}.sum p{line-height:1.35;font-size:.98rem}
+.so{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.so button{min-height:44px;padding:6px 11px;font-size:.92rem;border-width:1.5px}
+.rks{display:grid;gap:6px}.rk{background:#fff;border-radius:14px}
+.rk summary{display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 14px 9px 8px;list-style:none;font-size:1rem}.rk summary::-webkit-details-marker{display:none}details.rk{border:0}
+.rk .n{font:700 1.4rem/1 'Barlow Condensed',sans-serif;text-align:center}.rk .av{text-align:right;font:700 1.9rem/1 'Barlow Condensed',sans-serif}.rk .av small{display:block;font:600 .85rem/1.2 Barlow,sans-serif;margin-top:2px}
+.bx{height:10px;border-radius:5px;background:#10202f1a;margin:6px 0 4px;overflow:hidden}.bx i{display:block;height:100%;border-radius:5px;background:var(--y);transform-origin:left;animation:gw .8s ease-out}@keyframes gw{from{transform:scaleX(0)}}
+.rk em{font:400 .9rem/1.3 Barlow,sans-serif;display:block}
+.ds2{padding:2px 16px 14px 86px;display:grid;gap:5px}.ds2 div{display:grid;grid-template-columns:118px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:.9rem;line-height:1.2}.ds2 .bx{margin:0}.ds2 .bx i{background:var(--b)}.ds2 span:last-child{text-align:right;font-weight:600}
+@media(max-width:480px){.ds2{padding-left:16px}}
+@media(max-width:480px){.st button{width:33px}.st svg{width:26px;height:26px}.st span{font-size:.82rem;margin-left:4px}.so{gap:6px}.so button{padding:6px 9px;font-size:.86rem}}
+@media(max-width:380px){#ask{padding-left:12px;gap:6px}#ask b{font-size:.95rem}#ask button{min-width:46px;padding:8px}}
+@media(max-height:560px){.fh p{display:none}.fh{padding-block:8px}}
+</style>
+<section class="band" id="func" tabindex="-1" style="outline:0" aria-labelledby="ft"><div class="fh"><div><h2 id="ft">¿Qué necesitas primero para tu negocio?</h2><p id="fs" role="status"></p></div></div>
+<div id="list" tabindex="0" aria-label="Funcionalidades"><div id="votes"></div><div id="rank" hidden></div></div>
+<p id="hint" role="status" hidden>Sigue bajando para continuar</p>
+<div class="fl"><button id="send" class="pri" hidden></button><div id="ask" role="group" aria-label="¿Te interesa saber más?" hidden><b>¿Te interesa saber más?</b><button class="pri" data-y="Sí">Sí</button><button data-y="No">No</button></div><button id="next" aria-label="Ir a la siguiente sección"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 4v17M5 13.500l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
+
+<style>
+#op{background:var(--t)}#op .in{display:grid;gap:28px}@media(min-width:860px){#op .in:not(:has(#quiz[hidden])){grid-template-columns:1fr 1.5fr}}
+#yn{display:flex;gap:10px;margin:18px 0}#yn button{flex:1;max-width:150px;min-height:52px;font-size:1.1rem}
+.quiz{background:var(--c);border-radius:20px;padding:22px;min-height:330px;display:flex;flex-direction:column;gap:16px}.quiz b{font-size:1.25rem;line-height:1.3}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:6px;border-radius:3px;background:#10202f26}.dots .on{background:var(--n)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts:empty{display:none}.pr{display:grid;gap:6px;padding-bottom:6px}#po{font:700 2rem/1.1 'Barlow Condensed',Impact,sans-serif;text-align:center;min-height:2.2rem}
+#pv{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:none;--p:15px;--tr:linear-gradient(90deg,var(--y) var(--p),#10202f26 var(--p))}
+#pv::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--tr)}#pv::-moz-range-track{height:12px;border-radius:6px;background:var(--tr)}
+#pv::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:var(--y);border:3px solid var(--n)}#pv::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--y);border:3px solid var(--n)}
+#pv.no{--tr:#10202f26}#pv.no::-webkit-slider-thumb{background:#fff}#pv.no::-moz-range-thumb{background:#fff}.pe{font-size:.95rem;line-height:1.35;text-align:center}#pk{margin-top:8px}#pk:disabled{opacity:.45;cursor:default}
+.nav{margin-top:auto;display:flex;justify-content:space-between}.nav button{border-color:transparent;text-decoration:underline;padding-inline:4px}
+</style>
+<section class="band" id="op"><div class="in"><div><h2 id="oh">¿Te interesa saber más?</h2><div id="yn" role="group" aria-labelledby="oh"><button class="pri" data-y="Sí">Sí</button><button data-y="No">No</button></div></div><div class="quiz" id="quiz" aria-live="polite"></div></div></section>
+
+<style>
+details{border-bottom:2px solid #10202f22}summary{padding:16px 0;font-weight:600;font-size:1.1rem;cursor:pointer}details p{padding-bottom:18px;max-width:44em}
+footer{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+</style>
+<section class="band"><div class="in"><h2 style="margin-bottom:14px">Preguntas frecuentes</h2>
+<details><summary>¿Ya puedo comprar el software?</summary><p>No. La iniciativa está en validación.</p></details>
+<details><summary>¿Quién la respalda?</summary><p>Es una iniciativa respaldada por YADAS WT.</p></details>
+<details><summary>¿Tendría que comprarle solo a YADAS?</summary><p>La propuesta contempla libertad para comprar a otros proveedores.</p></details>
+<footer><p>Software en evaluación. Todavía no está disponible para contratación.</p><button id="again">Volver a ver el video</button></footer></div></section>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;width:min(480px,calc(100vw - 24px));max-height:94vh;max-height:94dvh;overflow-y:auto;background:var(--c);color:var(--n)}dialog::backdrop{background:#0b1723cc}
+.dl{padding:22px;display:grid;gap:16px}.dh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.dh .ic{width:64px;height:64px;background:#fff}.dl p{font-size:1.1rem}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dl"><div class="dh"><svg class="ic" viewBox="0 0 48 48" id="di" aria-hidden="true"></svg><h3 id="dt"></h3></div><p id="dd"></p><button class="pri" id="x">Cerrar</button></div></dialog>
+<dialog id="tp" aria-labelledby="tph"><div class="dl"><h3 id="tph">¿Qué tipo de negocio tienes?</h3><div id="tpo"></div><p style="font-size:.95rem">Guardamos tu calificación y el tipo de negocio para calcular los resultados.</p></div></dialog>
+<style>
+#tpo{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tpo button:last-child{grid-column:1/-1;border-color:transparent;text-decoration:underline}
+#lf{padding:16px 18px 0;display:grid;gap:9px}#lf h2{font-size:1.65rem}#lf>label{display:grid;gap:4px;font-weight:600}#lf input:not([type=radio],[type=checkbox]){width:100%;border:1.5px solid var(--n);padding:9px 12px;background:#fff;font-weight:400;font-size:1rem}
+#lf fieldset{border:0;padding:0;margin:0}#lf legend{font-weight:600;padding:0 0 6px}#ty{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ty input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}#ty label{position:relative}#ty span{display:grid;place-items:center;min-height:44px;border:1.5px solid var(--n);border-radius:10px;font-weight:600;cursor:pointer}
+#ty :checked+span{background:var(--y)}#ty :focus-visible+span{outline:3px solid #1740b0;outline-offset:2px}
+#lf .ck{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-weight:400;font-size:.95rem;line-height:1.35;cursor:pointer}#wl label{padding:5px 12px}#wl{background:#fff;border-radius:12px;padding:5px 0!important}#wl legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#wl .ck{font-size:.97rem;font-weight:600;align-items:center}
+#lf .ck input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--n)}
+#lp{color:#1740b0;font-weight:600}#le{color:#a3260c;font-weight:600;line-height:1.3}#le:empty{display:none}.lb{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:sticky;bottom:0;background:var(--c);padding:8px 0 14px}
+</style>
+<dialog id="lead" aria-labelledby="lh"><form id="lf" novalidate><h2 id="lh">¿Cómo te contactamos?</h2>
+<fieldset id="wl"><legend>Esto es lo que quiero:</legend>
+<label class="ck" for="w1"><input id="w1" type="checkbox" checked><span>Quiero ser notificado cuando esté disponible</span></label>
+<label class="ck" for="w2"><input id="w2" type="checkbox" checked><span>Quiero participar en el programa piloto</span></label>
+<label class="ck" for="w3"><input id="w3" type="checkbox" checked><span>Quiero que me contacten</span></label></fieldset>
+<label for="ln">Nombre<input id="ln" name="name" autocomplete="name" maxlength="80"></label>
+<label for="lt">Teléfono o WhatsApp<input id="lt" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+<label for="lb">Nombre del negocio<input id="lb" name="organization" autocomplete="organization" maxlength="100"></label>
+<fieldset><legend>Tipo de negocio</legend><div id="ty"></div></fieldset>
+<label class="ck" for="lc"><input id="lc" type="checkbox"><span id="lct">Autorizo a YADAS WT a usar estos datos para contactarme sobre esta iniciativa de software, según su <a id="lp" href="https://yadas.co/terms-and-conditions#politica-de-tratamiento-de-datos" target="_blank" rel="noopener">política de tratamiento de datos</a>.</span></label>
+<p id="le" role="alert"></p><div class="lb"><button type="button" id="lno">Ahora no</button><button class="pri" id="ls">Enviar</button></div></form></dialog>
+
+<script src="config.js"></script>
+<script>
+{
+// Intenta sonar al abrir; si el navegador lo bloquea, sigue en silencio con subtítulos y ofrece "Activar sonido".
+// Subtítulos: [inicio, fin, texto] en segundos.
+const CAP=[[0.01, 2.16, "Hoy, Carlos va a perder una venta."], [2.64, 4.37, "Y no será por falta de clientes."], [5.19, 6.54, "Son las ocho de la mañana."], [6.86, 10.51, "En su negocio de autopartes, el primer cliente llega con mucha prisa."], [10.93, 12.81, "Necesita las bujías para su vehículo."], [13.17, 14.1, "¿Qué referencia es?"], [14.39, 16.05, "¿Qué equivalencia le sirve a su carro?"], [16.37, 20.23, "El vendedor que se lo sabe de memoria, justamente hoy, no vino."], [20.71, 22.73, "El cliente necesita cuatro unidades."], [23.01, 24.53, "El sistema dice que hay seis,"], [24.77, 27.0, "pero en el estante Carlos solo ve tres."], [27.43, 30.69, "Mientras intenta revisar, su sistema se queda cargando."], [31.07, 31.89, "Y carga."], [32.4, 33.24, "Y carga."], [33.68, 36.51, "Finalmente, el cliente se desespera y se va."], [36.85, 38.98, "Carlos sabe que ya no va a volver nunca."], [40.62, 43.48, "Entonces, Carlos abre una hoja de cálculo,"], [43.48, 47.36, "su cuaderno de apuntes y el chat de WhatsApp de su proveedor preferido."], [47.61, 50.69, "Pregunta disponibilidad y precios y, por intuición,"], [50.69, 52.62, "pide más unidades de las necesarias,"], [52.82, 53.81, "solo por si acaso."], [54.28, 56.28, "Al cierre, la caja no cuadra."], [56.54, 59.28, "Tiene ventas sin registrar y pagos sin confirmar."], [59.51, 62.08, "Debe corregir todo para poder irse a descansar."], [62.47, 64.99, "Ya en casa, sigue pensando en el negocio."], [65.35, 66.11, "¿Cuánto vendió?"], [66.46, 67.21, "¿Qué se agotó?"], [67.51, 69.41, "Desde allí, no puede saberlo."], [69.86, 71.8, "Lo curioso es que los datos existen."], [72.07, 74.13, "Lo que falta, son las respuestas."], [74.63, 76.55, "Carlos no necesita trabajar más."], [76.75, 79.63, "Necesita un software que de verdad entienda su negocio."], [79.97, 81.75, "Ahora imagina ese mismo día,"], [81.75, 84.34, "con un software hecho para empresas de autopartes."], [84.62, 86.82, "El mismo cliente, con la misma prisa."], [87.03, 90.73, "Carlos busca las bujías por referencia, equivalencia o vehículo."], [91.01, 91.91, "Y las encuentra."], [92.16, 96.63, "Necesita cuatro. El sistema dice que hay seis, y en el estante hay seis."], [96.87, 99.66, "Carlos hace la venta, y el cliente se va contento."], [99.93, 103.26, "Luego, Carlos hace su pedido, pero esta vez con datos."], [103.42, 107.95, "Sabe cuánto pedir, sin adivinar, y pide solo lo que realmente necesita."], [108.22, 112.25, "Vender, comprar, controlar el inventario y llevar la contabilidad."], [112.44, 113.96, "Rápido, sin bloqueos."], [114.15, 116.24, "Todo, desde una misma plataforma."], [116.52, 118.95, "Consultar tu negocio desde cualquier lugar."], [118.95, 121.0, "Y decidir con información confiable."], [121.25, 125.3, "¿Te imaginas un software que realmente entienda el negocio de Carlos y el tuyo?"], [125.61, 128.95, "Descubre las funcionalidades que estamos diseñando, y cuéntanos:"], [129.24, 131.24, "¿Qué necesitas primero para tu negocio?"]];
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={};try{S=JSON.parse(localStorage.erp3||'{}')}catch(e){}
+const save=()=>{try{localStorage.erp3=JSON.stringify(S)}catch(e){}};
+// Medición y guardado en PostHog, sin su librería: no hay captura automática, grabación ni cookies.
+const CFG=self.LANDING||{},ENC=CFG.encuestas||{},ON=!!(CFG.token&&ENC.votos&&ENC.encuesta&&ENC.contacto);
+if(!S.id)S.id=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+if(location.hash=='#prueba')S.test=true;const ref=(new URLSearchParams(location.search).get('e')||'').replace(/[^\w-]/g,'').slice(0,40);if(ref)S.ref=ref;save();
+// Devuelve true solo si PostHog confirmó que recibió el evento.
+const post=async(event,props,keep)=>{if(!ON)return false;const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{return(await fetch(CFG.host.replace(/\/$/,'')+'/i/v0/e/',{method:'POST',keepalive:!!keep,signal:c.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:CFG.token,event,distinct_id:S.id,properties:{$process_person_profile:false,$geoip_disable:true,entorno:S.test?'prueba':'real',version:CFG.version||'1',invitacion:S.ref||null,...props}})})).ok}catch(e){return false}finally{clearTimeout(t)}};
+const survey=(k,resp,props,keep)=>post('survey sent',{$survey_id:ENC[k],$survey_response:resp,...props},keep);
+// Los eventos del recorrido esperan la respuesta al aviso; sin permiso no se envían.
+let queue=[];const ev=(n,p={})=>{if(S.med===true)post(n,p);else if(S.med===undefined)queue.push([n,p])};
+$('av').hidden=S.med!==undefined;$('av').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.med=m=='1';save();$('av').hidden=true;if(S.med)queue.forEach(q=>post(...q));queue=[]};
+ev('landing_viewed');
+// Video
+let tick;const stopCd=()=>{clearInterval(tick);$('cd').hidden=true};
+const v=$('v'),toFunc=()=>{stopCd();v.pause();$('list').scrollTop=0;$('func').scrollIntoView();$('func').focus({preventScroll:true})};
+const label=()=>{$('snd').hidden=false;$('snd').textContent=v.muted?'Activar sonido':'Silenciar'};
+const muted=()=>{v.muted=true;v.play().then(label).catch(()=>{$('play').hidden=false})};
+const start=()=>{$('play').hidden=true;v.muted=false;v.play().then(label).catch(muted)};
+$('skip').onclick=()=>{ev('video_skipped',{segundo:Math.round(v.currentTime)});toFunc()};$('play').onclick=start;let first=true;$('snd').onclick=()=>{v.muted=!v.muted;if(!v.muted&&first){first=false;v.currentTime=0}v.play().catch(()=>{});label()};
+// La barra adelanta o devuelve el video; si estaba detenido, continúa desde ese punto.
+const bar=()=>{const d=v.duration||133.6,t=v.currentTime,s=Math.floor(t);$('pg').max=d;$('pg').value=t;$('pg').style.setProperty('--p',`calc(9px + (100% - 18px) * ${t/d})`);$('pg').setAttribute('aria-valuetext',`${s/60|0}:${String(s%60).padStart(2,'0')}`)};
+const seek=t=>{stopCd();first=false;v.currentTime=Math.min(Math.max(t,0),v.duration||133.6);bar();if(v.paused){$('play').hidden=true;v.play().then(label).catch(()=>{$('play').hidden=false})}};
+$('pg').oninput=()=>seek(+$('pg').value);
+$('pg').onkeydown=e=>{const k={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(k){e.preventDefault();seek(v.currentTime+k)}};
+v.onloadedmetadata=bar;bar();
+v.ontimeupdate=()=>{bar();const c=v.muted&&CAP.findLast(c=>v.currentTime>=c[0]-.1&&v.currentTime<c[1]+.25);$('cap').hidden=!c;if(c)$('cap').textContent=c[2]};
+// Al terminar: cuenta 3, 2, 1 y baja; un clic baja de inmediato.
+v.onended=()=>{ev('video_completed');if(scrollY>=innerHeight/2||document.querySelector('dialog[open]'))return;stopCd();$('cap').hidden=true;let n=3;const c=$('cdn'),show=()=>{c.textContent=n;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
+$('cd').hidden=false;show();tick=setInterval(()=>{if(--n)show();else toFunc()},1000)};
+let played=false;v.onplay=()=>{stopCd();if(!played){played=true;ev('video_played')}};$('cd').onclick=toFunc;
+// El video se pausa al salir de la portada y continúa al volver.
+new IntersectionObserver(([e])=>{if(e.intersectionRatio<.2){stopCd();v.pause()}else if(v.ended){if($('cd').hidden)$('play').hidden=false}else if(v.currentTime>0&&v.paused&&$('play').hidden)v.play().catch(()=>{$('play').hidden=false})},{threshold:[0,.2]}).observe($('hero'));
+// La rueda salta de sección en sección; las más altas que la pantalla se recorren antes de saltar.
+const SEC=[...document.querySelectorAll('#hero,.band')];let lock=0,cap=0,hold=0;
+$('next').onclick=()=>{$('hint').hidden=true;$('op').scrollIntoView()};
+// La votación no se abandona por accidente: en el borde, el primer gesto avisa y el siguiente continúa.
+let armed=0,ht;const leave=dir=>{const now=performance.now();if(dir<0||S.sent||now<armed){armed=0;$('hint').hidden=true;(dir<0?$('hero'):$('op')).scrollIntoView();return true}
+armed=now+4000;$('hint').textContent=nr()?'Envía tu respuesta o sigue bajando para continuar':'Sigue bajando para continuar sin votar';$('hint').hidden=false;clearTimeout(ht);ht=setTimeout(()=>{$('hint').hidden=true},4000)};
+const L=$('list'),room=d=>d>0?L.scrollHeight-L.clientHeight-L.scrollTop:L.scrollTop;let ty=null,edge=false,td=0;
+$('func').addEventListener('touchstart',e=>{ty=e.touches.length==1?e.touches[0].clientY:null;td=0;edge=null},{passive:true});
+$('func').addEventListener('touchmove',e=>{if(ty===null)return;td=ty-e.touches[0].clientY;if(edge===null&&Math.abs(td)>3)edge=!L.contains(e.target)||room(td)<=2;if(edge&&e.cancelable)e.preventDefault()},{passive:false});
+$('func').addEventListener('touchend',()=>{if(ty!==null&&edge&&Math.abs(td)>60)leave(td);ty=null});
+addEventListener('wheel',e=>{if(e.ctrlKey||document.querySelector('dialog[open]')||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
+const now=performance.now();if(now<lock){e.preventDefault();lock=Math.min(cap,Math.max(lock,now+120));return}
+const i=SEC.findLastIndex(s=>s.offsetTop<=scrollY+3),s=SEC[Math.max(i,0)];let y;
+// Votación: la rueda mueve la lista; para salir hace falta un gesto nuevo en el borde.
+if(s==$('func')){if(room(e.deltaY)>2){hold=now+350;if(!L.contains(e.target)){e.preventDefault();L.scrollTop+=e.deltaY}return}e.preventDefault();if(now<hold){hold=now+350;return}hold=now+350;if(leave(e.deltaY)){lock=now+800;cap=now+1800}return}
+if(e.deltaY>0){const x=SEC[i+1];if(x&&s.offsetTop+s.offsetHeight<=scrollY+innerHeight+3)y=x.offsetTop}
+else{const p=SEC[i-1];if(p&&scrollY<=s.offsetTop+3)y=Math.max(p.offsetTop,p.offsetTop+p.offsetHeight-innerHeight)}
+if(y===undefined)return;e.preventDefault();lock=now+800;cap=now+1800;scrollTo(0,y)},{passive:false});
+$('again').onclick=()=>{scrollTo(0,0);v.currentTime=0;start()};
+calm?$('play').hidden=false:start();
+// Votación de funcionalidades. Cada ícono se dibuja en 48 x 48 con el mismo trazo y un solo acento.
+const p=(d,f='none')=>`<path d="${d}" fill="${f}" stroke="#10202f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,ci=(x,y,r,f='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#10202f" stroke-width="2.4"/>`,tx=(x,y,t,z)=>`<text x="${x}" y="${y}" font-family="Barlow,sans-serif" font-weight="600" font-size="${z}" fill="#10202f" text-anchor="middle">${t}</text>`,AC='#ffc45c';
+const F=[
+['fe','Facturación electrónica','Emite tus facturas electrónicas desde el mismo sistema donde haces la venta.',p('M11 7h22v34l-4-3-3.500 3-3.500-3-3.500 3-3.500-3-4 3z','#fff')+p('M16 14h12M16 20h8')+p('M33 18l-8 11h6l-2 9 9-12h-6z',AC)],
+['pos','Punto de venta (POS)','Vende rápido en el mostrador, con tus productos y precios a la mano.',p('M10 8h20v11h-20zM15 19h10v4h-10z','#fff')+p('M8 23h32v17h-32z',AC)+p('M14 29h3M22 29h3M30 29h3M14 34h3M22 34h3M30 34h3M14 13.500h12')],
+['cot','Cotizaciones y pedidos','Prepara cotizaciones y conviértelas en pedidos sin volver a digitar.',p('M10 10h28v31h-28z','#fff')+p('M18 6h12v8h-12z',AC)+p('M15 22l2 2 4-4M25 22h8M15 32l2 2 4-4M25 32h8')],
+['inv','Control de inventarios','Conoce qué tienes y cuánto te queda, para vender con certeza.',p('M15 8h18v15h-18z',AC)+p('M6 25h17v15h-17zM25 25h17v15h-17z','#fff')+p('M24 8v5M14.500 25v5M33.500 25v5')],
+['ubi','Ubicaciones físicas','Registra en qué bodega, estante o nivel está cada repuesto, para encontrarlo sin buscar.',p('M6 42v-20M42 42v-20M6 30h36M6 40h36')+p('M9 33.500h8v6.500h-8zM31 33.500h8v6.500h-8z','#fff')+p('M24 29c-6-7-9-10-9-14a9 9 0 0 1 18 0c0 4-3 7-9 14z',AC)+ci(24,15,3,'#fff')],
+['com','Compras y proveedores','Organiza tus órdenes de compra y la información de tus proveedores.',p('M5 13h23v21h-23z',AC)+p('M28 20h8l7 7v7h-15z','#fff')+ci(14,36,4,'#fff')+ci(35,36,4,'#fff')],
+['cxc','Cuentas por cobrar y por pagar','Controla quién te debe, a quién le debes y cuándo vence cada cuenta.',ci(24,24,9,AC)+tx(24,29.500,'$',16)+p('M8 20a17 17 0 0 1 29-8M38 5v8h-8M40 28a17 17 0 0 1-29 8M10 43v-8h8')],
+['caj','Caja y bancos','Lleva los movimientos de tus cajas y cuentas bancarias en un solo lugar.',p('M6 18l18-11 18 11z',AC)+p('M11 18v17M19.500 18v17M28.500 18v17M37 18v17M7 35h34v6h-34z')],
+['con','Contabilidad','Conecta la contabilidad con lo que pasa a diario en tu negocio.',p('M11 6h26v36h-26z','#fff')+p('M16 11h16v8h-16z',AC)+p('M17 25h.1M24 25h.1M31 25h.1M17 31h.1M24 31h.1M31 31h.1M17 37h.1M24 37h7')],
+['imp','Impuestos','Ten a la mano la información que necesitas para preparar tus impuestos.',p('M10 6h20l8 8v28h-28z','#fff')+p('M30 6v8h8')+ci(18.500,23,3.500,AC)+ci(29.500,34,3.500,AC)+p('M31 21l-14 15')],
+['nom','Nómina','Organiza los pagos y las novedades de tus empleados.',ci(18,14,7,'#fff')+p('M5 40c0-11 5-16 13-16s13 5 13 16z','#fff')+ci(35,31,8,AC)+tx(35,36,'$',14)],
+['ref','Búsqueda por referencia OEM y aftermarket','Encuentra el repuesto por su código original (OEM) o por el de otras marcas (aftermarket).',p('M29 29l13 13')+ci(20,20,14,'#fff')+p('M17 11h6v5h-6zM15 16h10v6h-10zM17 22h6v5h-6z',AC)+p('M20 27v3h4')],
+['veh','Catálogo de vehículos y búsqueda por VIN','Encuentra qué repuestos le sirven a cada vehículo, por marca, modelo, año o VIN.',p('M10 21l4-10h20l4 10','#fff')+p('M6 21h36v14h-36z',AC)+p('M10 35v5h6v-5M32 35v5h6v-5M20 29h8')+ci(12.500,28,2.200,'#fff')+ci(35.500,28,2.200,'#fff')],
+['pag','Confirmación de pagos','Confirma si una transferencia llegó antes de entregar el repuesto.',p('M9 5h21v38h-21z','#fff')+p('M17 38h5M14 13h11M14 19h6')+ci(32,27,10,AC)+p('M27 27l3.500 3.500 6.500-7')],
+['pla','Historial de ventas por placa','Consulta qué le has vendido a cada vehículo, buscando por su placa.',p('M4 11h40v18h-40z',AC)+tx(24,23.500,'ABC 123',8.800)+p('M10 36h28M10 42h18')],
+['tal','Órdenes de taller','Lleva el control de los trabajos que hace tu taller en cada vehículo.',p('M40 13a10 10 0 0 1-13 12l-13 15a4.500 4.500 0 0 1-6.500-6.500l15-13a10 10 0 0 1 12-13l-6 6 1 5 5 1z',AC)+p('M11 37h.1')]].map(([id,t,d,a])=>({id,t,d,a}));
+const LV=['','No me interesa','Me interesa poco','Me sirve','Importante','Indispensable'],by=id=>F.find(f=>f.id==id),icon=f=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${f.a}</svg>`;
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l2.900 6 6.500.9-4.700 4.600 1.100 6.500-5.800-3.100-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>';
+// La primera versión usaba tres niveles; equivalen a 3, 4 y 5 estrellas.
+const up=r=>Object.fromEntries(Object.entries(r).map(([k,n])=>[k,n+2]));if(S.r&&S.v!==2)S.r=up(S.r);S.v=2;
+// Orden aleatorio, propio de cada visitante y estable en su dispositivo.
+if(!(Array.isArray(S.o)&&S.o.length==F.length&&F.every(f=>S.o.includes(f.id)))){S.o=F.map(f=>f.id);for(let i=S.o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[S.o[i],S.o[j]]=[S.o[j],S.o[i]]}save()}
+S.r=S.r&&typeof S.r=='object'?S.r:{};S.a=S.a&&typeof S.a=='object'?S.a:{};let sent=!!S.sent,busy=false;
+$('votes').innerHTML=S.o.map(by).map(f=>`<article class="fc" data-id="${f.id}">${icon(f)}<h3>${f.t}</h3><button class="inf" data-i="${f.id}" aria-label="Ver información: ${f.t}"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 12v6.500M13 7.500v.1" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button><div class="st" role="group" aria-label="Califica: ${f.t}">${[1,2,3,4,5].map(n=>`<button data-v="${n}" aria-label="${n} de 5: ${LV[n]}">${STAR}</button>`).join('')}<span aria-live="polite"></span></div></article>`).join('');
+const nr=()=>Object.keys(S.r).length;
+const paint=()=>{document.querySelectorAll('.fc').forEach(c=>{const r=S.r[c.dataset.id]||0;c.querySelectorAll('.st button').forEach(b=>{b.classList.toggle('on',b.dataset.v<=r);b.setAttribute('aria-pressed',r==b.dataset.v)})});
+$('votes').hidden=sent;$('rank').hidden=!sent;$('ask').hidden=!sent||!!S.a.int;$('send').hidden=sent||!nr();$('send').disabled=busy;document.querySelectorAll('#yn button').forEach(b=>b.setAttribute('aria-pressed',S.a.int==b.dataset.y));$('send').textContent=busy?'Enviando…':`Enviar (${nr()})`;
+$('ft').textContent=sent?'Así va la votación':'¿Qué necesitas primero para tu negocio?';if(!sent)$('fs').textContent='1 estrella: no me interesa. 5: indispensable. Tócala de nuevo para borrar.'};
+$('votes').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.i){const f=by(b.dataset.i);$('dt').textContent=f.t;$('dd').textContent=f.d;$('di').innerHTML=f.a;$('dlg').showModal();return}
+const id=b.closest('.fc').dataset.id,n=+b.dataset.v;if(S.r[id]==n)delete S.r[id];else S.r[id]=n;save();paint();
+const w=b.parentNode.querySelector('span');w.textContent=S.r[id]?LV[n]:'Sin calificar';w.classList.add('see');clearTimeout(w.t);w.t=setTimeout(()=>w.classList.remove('see'),1800)};
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+// Resultados publicados: solo conteos agregados. El voto propio se suma al instante si todavía no está incluido.
+const load=async()=>{const r=await fetch('resultados.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw 0;const D=await r.json();if(!D.general)throw 0;D.tipos=D.tipos||{};
+const cutT=Date.parse(D.actualizado)||0,H=S.h||[],now=H[H.length-1],old=H.filter(h=>h.t<=cutT).pop();
+const apply=(h,k)=>[D.general,D.tipos[h.k]].forEach(g=>{if(!g)return;g.n=Math.max(0,g.n+k);Object.entries(h.r).forEach(([id,x])=>{const a=g.f[id]=g.f[id]||[0,0,0,0,0];a[x-1]=Math.max(0,a[x-1]+k)})});
+if(now&&now.t>cutT&&!S.test){if(old)apply(old,-1);apply(now,1)}return D};
+const own=()=>({n:1,f:Object.fromEntries(Object.entries(S.r).map(([k,x])=>[k,[1,2,3,4,5].map(i=>+(i==x))]))});
+// Resultado: manda el promedio de estrellas, no la cantidad de votos.
+const dec=x=>x.toFixed(1).replace('.',','),pct=x=>Math.round(x*100)+' %',people=n=>n==1?'1 persona':n+' personas';
+const SORT={avg:['Necesarias',x=>x.avg],top:['Indispensables',x=>x.k[5]/x.c],low:['Menos interés',x=>-x.avg]};let by2='avg',last=null,kind='';const KIND=['Mayorista','Minorista','Rodamentero','Taller'];
+const show=(all,ok)=>{last=[all,ok];const kinds=ok?KIND.filter(k=>all.tipos[k]):[];if(!kinds.includes(kind))kind='';const V=ok?(kind?all.tipos[kind]:all.general):own(),n=V.n;
+const T=F.map(f=>{const k=[0,...(V.f[f.id]||[0,0,0,0,0])];const c=k.reduce((a,b)=>a+b),sum=k.reduce((a,b,i)=>a+b*i,0);return{f,k,c,avg:c?sum/c:0,hi:c?(k[4]+k[5])/c:0}});
+// Con diez personas o más, lo que casi nadie calificó va al final para que un solo voto no encabece la lista.
+const min=n<10?1:Math.max(5,Math.ceil(n*.2)),few=x=>x.c<min,key=SORT[by2][1];
+T.sort((a,b)=>few(a)-few(b)||(a.c&&b.c?key(b)-key(a):0)||b.hi-a.hi||b.c-a.c||S.o.indexOf(a.f.id)-S.o.indexOf(b.f.id));
+$('fs').textContent=ok?(n==1?'Eres la primera persona en calificar. ¡Gracias!':`Han calificado ${people(n)}. ¡Gracias por participar!`):'En esta versión de prueba, tu respuesta quedó solo en tu dispositivo.';
+const best=[...T].filter(x=>!few(x)).sort((a,b)=>b.avg-a.avg||b.hi-a.hi||b.c-a.c)[0];
+$('rank').innerHTML=(best?`<div class="sum">${ok&&n>1?(kind?`Lo que más necesitan: ${kind}`:'Lo que más necesitan los negocios'):'Lo que más necesitas'}<b>${best.f.t}</b><p>${dec(best.avg)} de 5 estrellas en promedio.${ok&&n>1?` ${pct(best.hi)} la considera importante o indispensable.`:''}${ok&&n<30?' Resultado preliminar: todavía hay pocas respuestas.':''}</p><button id="edit">Editar respuestas</button></div>`:'')
++`<div class="so" role="group" aria-label="Ordenar resultados">${Object.entries(SORT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k==by2}">${v[0]}</button>`).join('')}${kinds.length?`<select id="kind" aria-label="Filtrar por tipo de negocio"><option value="">Todos los negocios</option>${kinds.map(k=>`<option ${k==kind?'selected':''}>${k}</option>`).join('')}</select>`:''}</div><div class="rks">`
++T.map((x,i)=>{const m=S.r[x.f.id];return`<details class="rk"><summary><span class="n">${few(x)?'–':i+1}</span>${icon(x.f)}<div><h3>${x.f.t}</h3><div class="bx"><i style="width:${x.avg/5*100}%"></i></div><em>${x.c?`${pct(x.hi)} importante o indispensable`:'Sin calificaciones'}${x.c&&few(x)?' · Faltan respuestas':''}${m?`<br>Tu calificación: ${m} de 5`:''}</em></div><span class="av">${x.c?dec(x.avg):'–'}<small>${x.c} ${x.c==1?'voto':'votos'}</small></span></summary><div class="ds2">${[5,4,3,2,1].map(v=>`<div><span>${LV[v]}</span><span class="bx"><i style="width:${x.c?x.k[v]/x.c*100:0}%"></i></span><span>${x.k[v]}</span></div>`).join('')}</div></details>`}).join('')+'</div>'};
+$('rank').onclick=e=>{if(e.target.id=='edit'){sent=false;paint();$('list').scrollTop=0;return}const k=e.target.dataset.s;if(k&&last){by2=k;show(...last);$('rank').querySelector(`[data-s="${k}"]`).focus()}};
+$('rank').onchange=e=>{if(e.target.id=='kind'){kind=e.target.value;show(...last);$('kind')?.focus()}};
+const results=async()=>{sent=true;show(null,false);paint();if(!ON||S.test)return;$('fs').textContent='Cargando resultados…';try{const D=await load();if(sent)show(D,D.general.n>0)}catch(e){if(sent)$('fs').textContent='Recibimos tu calificación. Los resultados de todos no están disponibles en este momento.'}};
+$('ask').onclick=e=>{const y=e.target.dataset.y;if(y)interest(y)};
+const vote=async()=>{const h={t:Date.now(),r:{...S.r},k:S.t||''},ok=await survey('votos',Object.entries(S.r).map(([k,x])=>by(k).t+': '+x).join('; '),{votos:JSON.stringify(S.r),orden:S.o.join(','),tipo:S.t||''});if(ok){S.h=[...(S.h||[]),h].slice(-10);save()}return ok};
+$('tpo').innerHTML=[...KIND,'Prefiero no decirlo'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+let tpDone;$('tpo').onclick=e=>{const k=e.target.dataset.k;if(!k)return;S.t=KIND.includes(k)?k:'';save();$('tp').close()};$('tp').onclose=()=>tpDone?.();
+const askKind=()=>{$('tp').showModal();return new Promise(r=>tpDone=r)};
+$('send').onclick=async()=>{if(busy||!nr())return;if(S.t===undefined)await askKind();if(S.t===undefined)return;busy=true;paint();const ok=await vote();busy=false;
+if(ON&&!ok){paint();$('fs').textContent='No pudimos enviar tu calificación. Revisa tu conexión o desactiva el bloqueador de anuncios e intenta de nuevo.';return}
+ev('features_voted',{cantidad:nr()});S.sent=ok?'ph':'local';save();$('list').scrollTop=0;await results();$('func').focus({preventScroll:true})};
+paint();if(sent)results();
+// Interés, contacto y encuesta. Preguntas según los experimentos y la caracterización del plan de validación.
+const Q={
+price:['¿Cuánto estarías dispuesto a pagar al mes por un software como este?',['No me interesa a ningún precio','Aún no lo tengo definido']],
+why:['¿Cuál es la razón principal?',['Estoy bien con mi sistema actual','Me preocupa el precio','Cambiar de sistema es difícil','Me falta confianza o información','Otra razón']],
+sis:['¿Con qué manejas hoy tu negocio?',['Un software contable o administrativo','Excel','Cuadernos o papel','Una mezcla de varios']],
+sat:['¿Qué tan satisfecho estás con esa forma de trabajar?',['Muy satisfecho','Satisfecho','Poco satisfecho','Nada satisfecho']],
+mig:['Si un software cubre lo que necesitas, ¿cambiarías poco a poco lo que usas hoy?',['Sí','Tal vez','No']],
+nube:['¿Usarías un software en la nube, al que entras por internet desde cualquier equipo?',['Sí','Tal vez','No']],
+conf:['¿Cuánta confianza te da que Yadas respalde este software?',['Mucha','Alguna','Poca','Ninguna']],
+tam:['¿Cuántas personas trabajan en tu negocio?',['Solo yo','De 2 a 10','De 11 a 50','Más de 50']],};
+// Precio: barra de 0 a 500.000 en pasos de 50.000. No hay valor hasta que la persona la toca, para no sugerir una respuesta.
+const cop=n=>n==0?'Solo si fuera gratis':'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.')+(n==500000?' o más':'')+' al mes';
+const PRE='Me preocupa el precio',steps=()=>S.a.int=='No'?(S.a.why==PRE?['why','price']:['why']):Object.keys(Q).filter(k=>k!='why'),nextK=k=>{const l=steps();return l[l.indexOf(k)+1]||'end'};
+let qk=steps()[0];
+// La encuesta se envía completa al terminar, o con lo respondido si la persona sale antes.
+const flush=keep=>{if(!S.dirty)return;S.dirty=false;save();const l=steps().filter(k=>S.a[k]!==undefined);survey('encuesta',[['int','Interés'],...l.map(k=>[k,Q[k][0]])].map(([k,t])=>t+': '+S.a[k]).join('; '),{...Object.fromEntries(['int',...l].map(k=>['enc_'+k,S.a[k]])),completa:qk=='end',tipo:S.t||''},keep).then(ok=>{if(!ok&&ON){S.dirty=true;save()}})};
+const answer=(k,v)=>{if(v===undefined)delete S.a[k];else S.a[k]=v;if(k=='int'&&v=='Sí')delete S.a.why;S.dirty=!!S.a.int;save()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush(true)});
+const quiz=()=>{$('quiz').hidden=!S.a.int;const l=steps(),q=Q[qk],i=q?l.indexOf(qk):l.length;$('quiz').innerHTML=`<div class="dots">${l.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`+(q?`<b>${q[0]}</b>${qk=='price'?`<div class="pr"><output id="po" for="pv"></output><input type="range" id="pv" min="0" max="500000" step="50000" value="${typeof S.a.price=='number'?S.a.price:0}" autocomplete="off" aria-label="Valor mensual en pesos colombianos" aria-describedby="ph"><p class="pe" id="ph">Mueve la barra hasta el valor que pagarías al mes y toca Confirmar.</p><button class="pri" id="pk">Confirmar</button></div>`:''}<div class="opts">${q[1].map(o=>`<button data-o="${o}" aria-pressed="${S.a[qk]==o}">${o}</button>`).join('')}</div>`:'<b>Gracias por tu opinión.</b><p>Con tus respuestas decidimos qué diseñar primero.</p>'+(S.a.int=='Sí'?(S.lead?'<p>También recibimos tus datos.</p>':'<div class="opts"><button class="pri" data-c="1">Dejar mis datos</button></div>'):''))+`<div class="nav"><button data-n="-1" ${i?'':'style="visibility:hidden"'}>Atrás</button>${q?'<button data-n="1">Omitir</button>':''}</div>`;if(q&&qk=='price')slide();if(!q&&S.a.int)flush()};
+const slide=()=>{const v=$('pv'),set=on=>{$('pk').disabled=!on;v.classList.toggle('no',!on);v.style.setProperty('--p',`calc(15px + (100% - 30px) * ${v.value/500000})`);$('po').textContent=on?cop(+v.value):'Desliza para elegir';v.setAttribute('aria-valuetext',on?cop(+v.value):'Sin elegir')};set(typeof S.a.price=='number');v.oninput=v.onpointerup=()=>set(true);v.onkeyup=e=>{if(/Arrow|Home|End|Page| /.test(e.key))set(true)};$('pk').onclick=e=>{e.stopPropagation();answer('price',+v.value);qk=nextK('price');quiz()}};
+// Las preguntas aparecen al elegir Sí o No. Con No solo se pregunta la razón y, si es el precio, cuánto pagaría.
+const pick=y=>{const was=S.a.int;answer('int',y);if(was!=y)ev(y=='Sí'?'software_interest':'software_rejected');if(was!=y)qk=steps()[0];quiz();paint()};
+const interest=async y=>{pick(y);if(y=='Sí'&&!S.lead)await contact();$('op').scrollIntoView()};
+$('yn').onclick=e=>{const y=e.target.dataset.y;if(y)interest(y)};
+$('quiz').onclick=e=>{const {o,n,c}=e.target.dataset;if(c)return void contact().then(quiz);if(o){answer(qk,o);qk=nextK(qk);quiz()}
+else if(n>0){if(S.a[qk]!==undefined)answer(qk);qk=nextK(qk);quiz()}else if(n){const l=steps(),i=qk=='end'?l.length:l.indexOf(qk);qk=l[Math.max(0,i-1)];quiz()}};quiz();paint();
+// Formulario de contacto
+$('ty').innerHTML=KIND.map(k=>`<label><input type="radio" name="ty" value="${k}" required><span>${k}</span></label>`).join('');
+let done;const contact=()=>{$('le').textContent='';const r=S.t&&[...$('lf').querySelectorAll('[name=ty]')].find(x=>x.value==S.t);if(r)r.checked=true;$('lead').showModal();return new Promise(r=>done=r)};
+$('lead').onclose=()=>done?.();$('lno').onclick=()=>$('lead').close();
+$('lf').onsubmit=async e=>{e.preventDefault();const tel=$('lt').value.replace(/[^\d+]/g,''),bad=(m,el)=>{$('le').textContent=m;el.focus()};
+const W={notificar:$('w1').checked,piloto:$('w2').checked,contactar:$('w3').checked};if(!Object.values(W).some(Boolean))return bad('Elige al menos una opción de la lista.',$('w1'));
+if(!$('ln').value.trim())return bad('Escribe tu nombre.',$('ln'));if(tel.replace(/\D/g,'').length<10||tel.length>16)return bad('Revisa el teléfono: debe tener al menos 10 números.',$('lt'));
+if(!$('lb').value.trim())return bad('Escribe el nombre de tu negocio.',$('lb'));const t=$('lf').querySelector('[name=ty]:checked');if(!t)return bad('Elige el tipo de negocio.',$('ty').querySelector('input'));
+if(!$('lc').checked)return bad('Marca la autorización para poder contactarte.',$('lc'));
+$('ls').disabled=true;$('ls').textContent='Enviando…';const ok=await survey('contacto',Object.entries({notificar:'Quiere ser notificado',piloto:'Quiere participar en el piloto',contactar:'Quiere que lo contacten'}).filter(([k])=>W[k]).map(x=>x[1]).join('; '),{nombre:$('ln').value.trim(),telefono:tel,negocio:$('lb').value.trim(),tipo:t.value,quiere_notificacion:W.notificar,quiere_piloto:W.piloto,quiere_contacto:W.contactar,autoriza:true,autorizacion_texto:$('lct').textContent.trim(),politica:$('lp').href});
+const free=()=>{$('ls').disabled=false;$('ls').textContent='Enviar'};if(!ok){free();return bad(''+(ON?'No pudimos enviar tus datos. Revisa tu conexión o desactiva el bloqueador de anuncios e intenta de nuevo.':'Versión de prueba: tus datos no se enviaron.')+'',$('ls'))}
+const newKind=S.t!==t.value;S.lead=true;S.t=t.value;save();ev('contact_left');if(newKind&&S.sent=='ph')vote();$('ls').textContent='¡Recibido!';setTimeout(()=>{free();$('lf').reset();$('lead').close()},900)};
+
+}
+</script></body></html>
