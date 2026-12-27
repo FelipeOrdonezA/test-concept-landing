@@ -151,15 +151,17 @@ const save=()=>{try{localStorage.erp3=JSON.stringify(S)}catch(e){}};
 const CFG=self.LANDING||{},ENC=CFG.encuestas||{},ON=!!(CFG.token&&ENC.votos&&ENC.encuesta&&ENC.contacto);
 const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);if(!S.id)S.id=uid();
 if(location.hash=='#prueba')S.test=true;const ref=(new URLSearchParams(location.search).get('e')||'').replace(/[^\w-]/g,'').slice(0,40);if(ref)S.ref=ref;save();
-// Devuelve true solo si PostHog confirmó que recibió el evento.
-const post=async(event,props,keep)=>{if(!ON)return false;const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{return(await fetch(CFG.host.replace(/\/$/,'')+'/i/v0/e/',{method:'POST',keepalive:!!keep,signal:c.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:CFG.token,event,distinct_id:S.id,properties:{$process_person_profile:false,$geoip_disable:true,entorno:S.test?'prueba':'real',version:CFG.version||'1',invitacion:S.ref||null,...props}})})).ok}catch(e){return false}finally{clearTimeout(t)}};
+// Devuelve true solo si PostHog confirmó que recibió el evento. offset: milisegundos desde que ocurrió. Al salir se usa text/plain, que no necesita consulta previa (CORS).
+const post=async(event,props,keep,offset=0)=>{if(!ON)return false;const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{return(await fetch(CFG.host.replace(/\/$/,'')+'/i/v0/e/',{method:'POST',keepalive:!!keep,signal:c.signal,headers:{'Content-Type':keep?'text/plain':'application/json'},body:JSON.stringify({api_key:CFG.token,event,distinct_id:S.id,offset,properties:{$process_person_profile:false,$geoip_disable:true,entorno:S.test?'prueba':'real',version:CFG.version||'1',invitacion:S.ref||null,...props}})})).ok}catch(e){return false}finally{clearTimeout(t)}};
 // Votos y encuesta conservan su identificador al editarse, para que PostHog cuente una sola respuesta por persona. Cada contacto es un envío nuevo.
 const envio=k=>{if(k=='contacto')return uid();S.e=S.e||{};if(!S.e[k]){S.e[k]=uid();save()}return S.e[k]};
 const survey=(k,resp,props,keep)=>post('survey sent',{$survey_id:ENC[k],$survey_submission_id:envio(k),$survey_response:resp,...props},keep);
 // Los eventos del recorrido esperan la respuesta al aviso; sin permiso no se envían.
-let queue=[];const ev=(n,p={})=>{if(S.med===true)post(n,p);else if(S.med===undefined)queue.push([n,p])};
-$('av').hidden=S.med!==undefined;$('av').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.med=m=='1';save();$('av').hidden=true;if(S.med)queue.forEach(q=>post(...q));queue=[]};
-ev('landing_viewed');
+let queue=[];const VISITA=uid(),equipo=matchMedia('(pointer:coarse)').matches?(Math.min(screen.width,screen.height)<600?'Celular':'Tableta'):'Computador';
+const ev=(n,p={},keep)=>{p={visita:VISITA,dispositivo:equipo,...p};if(S.med===true)post(n,p,keep);else if(S.med===undefined)queue.push([n,p,Date.now()])};
+$('av').hidden=S.med!==undefined;$('av').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.med=m=='1';save();$('av').hidden=true;if(S.med)queue.forEach(([n,p,t])=>post(n,p,false,Date.now()-t));queue=[]};
+let origen='';try{origen=new URL(document.referrer).hostname}catch(e){}
+ev('landing_viewed',{origen:origen||'Directo'});
 // Video
 let tick;const stopCd=()=>{clearInterval(tick);$('cd').hidden=true};
 const v=$('v'),toFunc=()=>{stopCd();v.pause();$('list').scrollTop=0;$('func').scrollIntoView();$('func').focus({preventScroll:true})};
@@ -170,21 +172,28 @@ const start=()=>{$('play').hidden=true;setWait(false);v.muted=false;v.play().the
 // Va en la portada y no en document, porque Safari en iPhone no envía a document los toques sobre elementos no interactivos.
 $('hero').addEventListener('click',e=>{if(!wait||v.ended||e.target.closest('#skip,#cd,#play,a'))return;if(!e.target.closest('#pg'))v.currentTime=0;start()});
 $('skip').onclick=()=>{ev('video_skipped',{segundo:Math.round(v.currentTime)});toFunc()};$('play').onclick=start;v.onclick=()=>{if(!$('play').hidden)start()};$('snd').onclick=$('ico').onclick=()=>{if(wait)return;v.muted=!v.muted;v.play().catch(()=>{});label()};
+// Segundos distintos que se reprodujeron: adelantar no suma y repetir no cuenta dos veces.
+const vistos=new Set(),oidos=new Set(),HITOS=[25,50,75,90];let antes=0;
+const porc=()=>Math.min(100,Math.round(vistos.size/Math.floor(v.duration||133.6)*100));
+const medir=()=>{const t=v.currentTime,d=t-antes;if(!v.seeking&&d>0&&d<2)for(let s=Math.floor(antes);s<t;s++){vistos.add(s);if(!v.muted)oidos.add(s)}antes=t;while(HITOS.length&&porc()>=HITOS[0])ev('video_progress',{porcentaje:HITOS.shift()})};
 // La barra adelanta o devuelve el video; si estaba detenido, continúa desde ese punto.
 const bar=()=>{const d=v.duration||133.6,t=v.currentTime,s=Math.floor(t);$('pg').max=d;$('pg').value=t;$('pg').style.setProperty('--p',`calc(9px + (100% - 18px) * ${t/d})`);$('pg').setAttribute('aria-valuetext',`${s/60|0}:${String(s%60).padStart(2,'0')}`)};
 const seek=t=>{stopCd();v.currentTime=Math.min(Math.max(t,0),v.duration||133.6);bar();if(v.paused){$('play').hidden=true;v.play().then(label).catch(()=>{$('play').hidden=false})}};
 $('pg').oninput=()=>seek(+$('pg').value);
 $('pg').onkeydown=e=>{const k={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(k){e.preventDefault();seek(v.currentTime+k)}};
 v.onloadedmetadata=bar;bar();
-v.ontimeupdate=()=>{bar();const c=v.muted&&CAP.findLast(c=>v.currentTime>=c[0]-.1&&v.currentTime<c[1]+.25);$('cap').hidden=!c;if(c)$('cap').textContent=c[2]};
+v.ontimeupdate=()=>{bar();medir();const c=v.muted&&CAP.findLast(c=>v.currentTime>=c[0]-.1&&v.currentTime<c[1]+.25);$('cap').hidden=!c;if(c)$('cap').textContent=c[2]};
 // Al terminar: cuenta 3, 2, 1 y baja; un clic baja de inmediato.
-v.onended=()=>{ev('video_completed');if(scrollY>=innerHeight/2||document.querySelector('dialog[open]'))return;stopCd();$('cap').hidden=true;let n=3;const c=$('cdn'),show=()=>{c.textContent=n;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
+v.onended=()=>{ev('video_completed',{video_porcentaje:porc()});if(scrollY>=innerHeight/2||document.querySelector('dialog[open]'))return;stopCd();$('cap').hidden=true;let n=3;const c=$('cdn'),show=()=>{c.textContent=n;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
 $('cd').hidden=false;show();tick=setInterval(()=>{if(--n)show();else toFunc()},1000)};
 let played=false;v.onplay=()=>{stopCd();if(!played){played=true;ev('video_played')}};$('cd').onclick=toFunc;
 // El video se pausa al salir de la portada y continúa al volver.
 new IntersectionObserver(([e])=>{if(e.intersectionRatio<.2){stopCd();v.pause()}else if(v.ended){if($('cd').hidden)$('play').hidden=false}else if(v.currentTime>0&&v.paused&&$('play').hidden)v.play().catch(()=>{$('play').hidden=false})},{threshold:[0,.2]}).observe($('hero'));
 // La rueda salta de sección en sección; las más altas que la pantalla se recorren antes de saltar.
 const SEC=[...document.querySelectorAll('#hero,.band')];let lock=0,cap=0,hold=0;
+// Sección en pantalla: la que cruza el centro. La primera vez que se llega a cada una queda registrada.
+const NOM=['Video','Votación','Interés y encuesta','Preguntas frecuentes'];let sec=0;const llego=new Set([0]);
+const mira=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;sec=SEC.indexOf(e.target);if(!llego.has(sec)){llego.add(sec);ev('section_viewed',{seccion:NOM[sec]})}}),{rootMargin:'-50% 0px -49% 0px'});SEC.forEach(s=>mira.observe(s));
 $('next').onclick=()=>{$('hint').hidden=true;$('op').scrollIntoView()};
 // La votación no se abandona por accidente: en el borde, el primer gesto avisa y el siguiente continúa.
 let armed=0,ht;const leave=dir=>{const now=performance.now();if(dir<0||S.sent||now<armed){armed=0;$('hint').hidden=true;(dir<0?$('hero'):$('op')).scrollIntoView();return true}
@@ -288,7 +297,11 @@ let form=S.a.int=='Sí'&&!S.lead&&!S.noLead&&!steps().some(k=>S.a[k]!==undefined
 // La encuesta se envía completa al terminar, o con lo respondido si la persona sale antes.
 const flush=keep=>{if(!S.dirty)return;S.dirty=false;save();const l=steps().filter(k=>S.a[k]!==undefined);survey('encuesta',[['int','Interés'],...l.map(k=>[k,Q[k][0]])].map(([k,t])=>t+': '+S.a[k]).join('; '),{...Object.fromEntries(['int',...l].map(k=>['enc_'+k,S.a[k]])),completa:pend()=='end',tipo:S.t||''},keep).then(ok=>{if(!ok&&ON){S.dirty=true;save()}})};
 const answer=(k,v)=>{S.a[k]=v;if(k=='int'&&v=='Sí')delete S.a.why;S.dirty=!!S.a.int;save()};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush(true)});
+// Resumen de la visita: se envía cada vez que la página se oculta o se cierra. Cuenta el último de cada visita.
+let activo=0,desde=document.hidden?null:performance.now(),ultimo='';
+const salida=()=>sec==1?(sent?'Resultados de la votación':nr()?'Votación: calificó sin enviar':'Votación: sin calificar'):sec==2?(!S.a.int?'¿Te interesa saber más?':form?'Formulario de contacto':Q[qk]?'Encuesta: '+Q[qk][0]:'Encuesta terminada'):NOM[sec];
+const resumen=()=>{if(desde!==null){activo+=performance.now()-desde;desde=null}const r={salida:salida(),seccion_maxima:NOM[Math.max(...llego)],video_segundos:vistos.size,video_segundos_con_sonido:oidos.size,video_porcentaje:porc()},k=JSON.stringify([r,Math.round(activo/1000)]);if(k==ultimo||S.med!==true)return;ultimo=k;ev('visit_summary',{...r,segundos_activos:Math.round(activo/1000)},true)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'){flush(true);resumen()}else desde=performance.now()});addEventListener('pagehide',resumen);addEventListener('pageshow',()=>{if(desde===null&&!document.hidden)desde=performance.now()});
 const ARROW='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 4v17M5 13.500l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const quiz=()=>{$('lf').hidden=!form;$('quiz').hidden=form||!S.a.int;const l=steps(),q=Q[qk],i=q?l.indexOf(qk):l.length;const last=q&&isLast(),has=S.a[qk]!==undefined,direct=last||has;$('quiz').innerHTML=`<div class="dots">${l.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`+(q?`<b>${q[0]}</b>${qk=='price'?`<div class="pr"><output id="po" for="pv"></output><input type="range" id="pv" min="0" max="500000" step="50000" value="${typeof S.a.price=='number'?S.a.price:0}" autocomplete="off" aria-label="Valor mensual en pesos colombianos" aria-describedby="ph"><p class="pe" id="ph">Mueve la barra hasta el valor que pagarías al mes y toca ${last?'Terminar':has?'Siguiente':'Confirmar'}.</p>${direct?'':'<button class="pri" id="pk">Confirmar</button>'}</div>`:''}<div class="opts">${q[1].map(o=>`<button data-o="${o}" aria-pressed="${S.a[qk]==o}">${o}</button>`).join('')}</div>`:'<b>Gracias por tu opinión.</b><p>Con tus respuestas decidimos qué diseñar primero.</p>'+(S.a.int=='Sí'?(S.lead?'<p>También recibimos tus datos.</p>':'<div class="opts"><button class="pri" data-c="1">Dejar mis datos</button></div>'):''))+`<div class="nav"><button data-n="-1" ${i?'':'style="visibility:hidden"'}>Atrás</button>${last?'<button class="fin" data-f="1">Terminar'+ARROW+'</button>':q?`<button data-n="1">${has?'Siguiente':'Omitir'}</button>`:''}</div>`;if(q&&qk=='price')slide();if(!q&&S.a.int)flush()};
 const slide=()=>{const v=$('pv'),set=on=>{if($('pk'))$('pk').disabled=!on;v.classList.toggle('no',!on);v.style.setProperty('--p',`calc(15px + (100% - 30px) * ${v.value/500000})`);$('po').textContent=on?cop(+v.value):'Desliza para elegir';v.setAttribute('aria-valuetext',on?cop(+v.value):'Sin elegir')};set(typeof S.a.price=='number');const use=()=>{set(true);if(!$('pk')){answer('price',+v.value);$('quiz').querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',false))}};v.oninput=v.onpointerup=use;v.onkeyup=e=>{if(/Arrow|Home|End|Page| /.test(e.key))use()};if($('pk'))$('pk').onclick=e=>{e.stopPropagation();answer('price',+v.value);qk=nextK('price');quiz()}};

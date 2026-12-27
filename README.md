@@ -53,7 +53,15 @@ Abre la página con `#prueba` al final de la dirección, vota, responde la encue
 - Encuesta: `enc_int`, `enc_why`, `enc_price`, `enc_sis`, `enc_sat`, `enc_mig`, `enc_nube`, `enc_conf`, `enc_tam`, `completa` (verdadero solo si respondió todas las preguntas que le corresponden)
 - Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`, `autoriza` y el texto aceptado
 
-**Recorrido**, solo si la persona acepta la medición: `landing_viewed`, `video_played`, `video_completed`, `video_skipped`, `features_voted`, `software_interest`, `software_rejected`, `contact_left`.
+**Recorrido**, solo si la persona acepta la medición: `landing_viewed`, `video_played`, `video_completed`, `video_skipped`, `features_voted`, `software_interest`, `software_rejected`, `contact_left`, `section_viewed`, `video_progress`, `visit_summary`. Todos llevan `visita` (cambia cada vez que se abre la página) y `dispositivo`.
+
+- `landing_viewed`: `origen` es el sitio desde el que llegó la persona.
+- `video_played` se envía aunque el video arranque solo; para saber si lo vieron, usa `video_progress`.
+- `video_progress`: `porcentaje` 25, 50, 75 o 90 del video realmente reproducido. Adelantar no suma.
+- `section_viewed`: `seccion` a la que llegó por primera vez en la visita.
+- `visit_summary`: `segundos_activos`, `video_segundos`, `video_segundos_con_sonido`, `video_porcentaje`, `seccion_maxima` y `salida` (el punto exacto donde estaba al salir). Se envía cada vez que la página se oculta, así que una visita puede tener varios: usa el último de cada `visita`.
+
+`version` vale 2 desde que existen estos datos. El tablero de PostHog excluye la versión 1, que incluye las pruebas previas al lanzamiento.
 
 Cuenta siempre el último envío de cada `distinct_id`. Una persona que edita su voto genera más de un evento, todos con el mismo `$survey_submission_id`, para que PostHog los cuente como una sola respuesta.
 

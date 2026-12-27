@@ -8,5 +8,5 @@ window.LANDING = {
     encuesta: '01a2b927-98ed-0000-5500-5502a53ec4f8',
     contacto: '01a2b927-9b0a-0000-3538-d203555d2d69'
   },
-  version: '1'
+  version: '2'
 };
