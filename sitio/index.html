@@ -26,6 +26,10 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 .vid{position:relative;display:flex;justify-content:center;overflow:hidden}.vid video{height:100%;width:100%;object-fit:contain;display:block}
 .vid button{position:absolute;right:16px;bottom:16px;background:var(--c);border-color:var(--c)}
 #play{inset:0;margin:auto;width:250px;height:60px;font-size:1.1rem;background:var(--y);border-color:var(--y)}
+/* Ícono de sonido: en la esquina; con .mid, grande y en el centro. Se oculta si hay otro botón central. */
+#ico{top:12px;right:12px;bottom:auto;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;background:#0b1723d9;border-color:#f4efe499;color:var(--c);transition:top .45s ease,right .45s ease,width .45s ease,height .45s ease,background-color .45s}
+#ico.mid{top:calc(50% - 48px);right:calc(50% - 48px);width:96px;height:96px;background:var(--y);border-color:var(--y);color:var(--n);animation:late 1.6s ease-out infinite}@keyframes late{from{box-shadow:0 0 0 0 #ffc45ccc}to{box-shadow:0 0 0 28px #ffc45c00}}
+#ico svg{width:58%;height:58%}#ico:not(.mute) .off,#ico.mute .on,#play:not([hidden])~#ico,#cd:not([hidden])~#ico{display:none}
 #cd{inset:0;margin:auto;width:168px;height:168px;border-radius:50%;padding:12px;background:var(--y);border-color:var(--y);box-shadow:0 0 0 200vmax #0b1723b3}
 #cd span{display:block}#cdn{font:700 5rem/.95 'Barlow Condensed',Impact,sans-serif}#cdn.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(1.5);opacity:0}}
 #cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(94%,400px);background:#0b1723e6;border-radius:12px;padding:8px 14px;text-align:center;font-weight:600;font-size:1.02rem;line-height:1.3}#av{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;max-width:560px}#av p{font-size:.85rem;line-height:1.3;color:#dfe6ea}#av a{color:var(--y)}#av button{min-height:44px;padding:6px 12px;font-size:.9rem;color:var(--c);border-color:#f4efe499}
@@ -39,7 +43,7 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 .side{align-content:center;gap:22px;padding:6vw max(4vw,40px) 6vw max(5vw,calc((100vw - 1120px)/2))}.side h1,.side .ex{display:block}.side h1{font-size:clamp(2.6rem,4.4vw,4rem)}.side .ex{font-size:1.2rem;max-width:32em}.bt{max-width:400px}.side small{font-size:.95rem}}
 </style>
 <header id="hero">
-<div class="vid"><video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="auto" aria-label="Video narrado: un día en el negocio de autopartes de Carlos"></video><button id="play" hidden>Ver video con sonido</button><button id="cd" aria-label="Ir a la votación" hidden><span id="cdn">3</span><span>Votar</span></button><p id="cap" aria-hidden="true" hidden></p></div>
+<div class="vid"><video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="auto" aria-label="Video narrado: un día en el negocio de autopartes de Carlos"></video><button id="play" hidden>Ver video con sonido</button><button id="cd" aria-label="Ir a la votación" hidden><span id="cdn">3</span><span>Votar</span></button><button id="ico" aria-label="Activar sonido" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button><p id="cap" aria-hidden="true" hidden></p></div>
 <div class="side"><p class="ex" style="font-weight:600">Software ERP Especializado para negocios de autopartes</p>
 <h1>¿Y si existiera un software diseñado específicamente para los desafíos de tu negocio de autopartes?</h1>
 <input type="range" id="pg" min="0" max="133.6" step="0.1" value="0" autocomplete="off" aria-label="Adelantar o devolver el video">
@@ -160,13 +164,13 @@ ev('landing_viewed');
 // Video
 let tick;const stopCd=()=>{clearInterval(tick);$('cd').hidden=true};
 const v=$('v'),toFunc=()=>{stopCd();v.pause();$('list').scrollTop=0;$('func').scrollIntoView();$('func').focus({preventScroll:true})};
-const label=()=>{$('snd').hidden=false;$('snd').textContent=v.muted?'Activar sonido':'Silenciar'};
+const label=()=>{const t=v.muted?'Activar sonido':'Silenciar';$('snd').hidden=$('ico').hidden=false;$('snd').textContent=t;$('ico').setAttribute('aria-label',t);$('ico').classList.toggle('mute',v.muted)};
 let wait=false; // true mientras se reproduce en silencio solo porque el navegador bloqueó el audio
-const setWait=w=>{wait=w;$('snd').classList.toggle('pri',w)},ask=()=>{$('play').hidden=false};
+const setWait=w=>{wait=w;$('snd').classList.toggle('pri',w);$('ico').classList.toggle('mid',w)},ask=()=>{$('play').hidden=false};
 const start=()=>{$('play').hidden=true;setWait(false);v.muted=false;v.play().then(label).catch(e=>{if(e.name!='NotAllowedError')return ask();setWait(true);v.muted=true;v.play().then(label).catch(ask)})};
 // Va en la portada y no en document, porque Safari en iPhone no envía a document los toques sobre elementos no interactivos.
 $('hero').addEventListener('click',e=>{if(!wait||v.ended||e.target.closest('#skip,#cd,#play,a'))return;if(!e.target.closest('#pg'))v.currentTime=0;start()});
-$('skip').onclick=()=>{ev('video_skipped',{segundo:Math.round(v.currentTime)});toFunc()};$('play').onclick=start;v.onclick=()=>{if(!$('play').hidden)start()};$('snd').onclick=()=>{if(wait)return;v.muted=!v.muted;v.play().catch(()=>{});label()};
+$('skip').onclick=()=>{ev('video_skipped',{segundo:Math.round(v.currentTime)});toFunc()};$('play').onclick=start;v.onclick=()=>{if(!$('play').hidden)start()};$('snd').onclick=$('ico').onclick=()=>{if(wait)return;v.muted=!v.muted;v.play().catch(()=>{});label()};
 // La barra adelanta o devuelve el video; si estaba detenido, continúa desde ese punto.
 const bar=()=>{const d=v.duration||133.6,t=v.currentTime,s=Math.floor(t);$('pg').max=d;$('pg').value=t;$('pg').style.setProperty('--p',`calc(9px + (100% - 18px) * ${t/d})`);$('pg').setAttribute('aria-valuetext',`${s/60|0}:${String(s%60).padStart(2,'0')}`)};
 const seek=t=>{stopCd();v.currentTime=Math.min(Math.max(t,0),v.duration||133.6);bar();if(v.paused){$('play').hidden=true;v.play().then(label).catch(()=>{$('play').hidden=false})}};
