@@ -14,7 +14,7 @@ Mientras `config.js` esté vacío, la página funciona en modo de prueba y no en
 ## Antes de publicar
 
 - [x] Audio del video generado con el plan Starter de ElevenLabs, que incluye licencia comercial. Este repositorio es público y contiene el video.
-- [ ] Política de datos de YADAS actualizada: medición de la página, encuestas, contacto comercial y uso de PostHog como proveedor.
+- [ ] Política de datos de YADAS actualizada: medición de todas las visitas sin identificarlas, encuestas, contacto comercial y uso de PostHog como proveedor.
 - [ ] Datos de la bujía del video confirmados con el catálogo.
 - [ ] Autorización interna de Yadas para el estudio y el uso de la marca.
 
@@ -53,19 +53,24 @@ Abre la página con `#prueba` al final de la dirección, vota, responde la encue
 - Encuesta: `enc_int`, `enc_why`, `enc_price`, `enc_sis`, `enc_sat`, `enc_mig`, `enc_nube`, `enc_conf`, `enc_tam`, `completa` (verdadero solo si respondió todas las preguntas que le corresponden)
 - Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`, `autoriza` y el texto aceptado
 
-**Recorrido**, solo si la persona acepta la medición: `landing_viewed`, `video_played`, `video_completed`, `video_skipped`, `features_voted`, `software_interest`, `software_rejected`, `contact_left`, `section_viewed`, `video_progress`, `visit_summary`. Todos llevan `visita` (cambia cada vez que se abre la página) y `dispositivo`.
+**Recorrido**, en todas las visitas y sin identificar a la persona: `landing_viewed`, `section_viewed`, `video_played`, `video_progress`, `video_completed`, `video_skipped`, `features_voted`, `software_interest`, `software_rejected`, `survey_step`, `contact_left`, `visit_summary`.
 
-- `landing_viewed`: `origen` es el sitio desde el que llegó la persona.
+El identificador de estos eventos (`visita`) es al azar, cambia cada vez que se abre la página y no se guarda en el dispositivo ni se envía con los votos, la encuesta o el contacto. Por eso no se sabe si una visita es de alguien que regresa. Límite: como `contact_left` y el contacto se envían casi al mismo tiempo, quien tenga acceso a PostHog podría relacionarlos por la hora. Quien respondió "No" al aviso anterior sigue sin medirse. Los bloqueadores de anuncios impiden parte de los envíos.
+
+- Todos llevan `dispositivo` y `canal`.
 - `video_played` se envía aunque el video arranque solo; para saber si lo vieron, usa `video_progress`.
 - `video_progress`: `porcentaje` 25, 50, 75 o 90 del video realmente reproducido. Adelantar no suma.
 - `section_viewed`: `seccion` a la que llegó por primera vez en la visita.
-- `visit_summary`: `segundos_activos`, `video_segundos`, `video_segundos_con_sonido`, `video_porcentaje`, `seccion_maxima` y `salida` (el punto exacto donde estaba al salir). Se envía cada vez que la página se oculta, así que una visita puede tener varios: usa el último de cada `visita`.
+- `survey_step`: `paso` de la encuesta (la pregunta o el formulario de contacto) que vio por primera vez en la visita. No incluye la respuesta.
+- `visit_summary`: `segundos_activos`, `video_segundos`, `video_segundos_con_sonido`, `video_porcentaje`, `seccion_maxima`, `salida` (el punto exacto donde estaba al salir) y `encuesta` (el paso en que quedó la encuesta). Se envía cada vez que la página se oculta, así que una visita puede tener varios: usa el último de cada `visita`.
 
 `version` vale 2 desde que existen estos datos. El tablero de PostHog excluye la versión 1, que incluye las pruebas previas al lanzamiento.
 
 Cuenta siempre el último envío de cada `distinct_id`. Una persona que edita su voto genera más de un evento, todos con el mismo `$survey_submission_id`, para que PostHog los cuente como una sola respuesta.
 
-**Invitaciones:** agrega `?e=CODIGO` al enlace para saber qué empresa entró. Usa un código al azar, nunca el NIT, el nombre ni el teléfono.
+**Canales:** comparte un enlace distinto en cada lugar, con `?utm_source=whatsapp`, `?utm_source=facebook`, etc. WhatsApp y muchas aplicaciones no informan de dónde viene la persona, así que sin esa marca aparecen como "Directo o sin identificar". No pongas ahí datos de una persona o empresa.
+
+**Invitaciones:** agrega `?e=CODIGO` al enlace para saber qué empresa votó, respondió o dejó sus datos. En el recorrido solo se registra que llegó por invitación, sin el código. Usa un código al azar, nunca el NIT, el nombre ni el teléfono.
 
 ## Límites que debes conocer
 
