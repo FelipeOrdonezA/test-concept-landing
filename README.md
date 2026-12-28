@@ -5,6 +5,7 @@ Página estática para GitHub Pages. Los votos, la encuesta y los contactos se g
 | Archivo | Para qué sirve |
 |---|---|
 | `sitio/index.html` | La landing |
+| `sitio/politica.html` | Política de datos de este estudio, sin enlaces ni botones |
 | `sitio/config.js` | Datos públicos de PostHog: token, número de proyecto e IDs de las encuestas |
 | `scripts/resultados.mjs` | Consulta los votos y escribe `resultados.json`, solo con conteos |
 | `.github/workflows/publicar.yml` | Publica la página y actualiza los resultados cada 15 minutos, aproximadamente |
@@ -14,7 +15,7 @@ Mientras `config.js` esté vacío, la página funciona en modo de prueba y no en
 ## Antes de publicar
 
 - [x] Audio del video generado con el plan Starter de ElevenLabs, que incluye licencia comercial. Este repositorio es público y contiene el video.
-- [ ] Política de datos de YADAS actualizada: medición de todas las visitas sin identificarlas, unión de la visita con las respuestas al votar, encuestas, contacto comercial y uso de PostHog como proveedor. La aceptación al votar remite a ella, así que debe estar publicada antes. Guarda una copia fechada de cada versión.
+- [ ] `sitio/politica.html` aprobada por YADAS, incluido el plazo de conservación (propuesto: 6 meses después de cerrar el estudio). **No compartas la landing antes.** Al aprobarla: quita el recuadro de pendiente, pon la versión y la fecha de vigencia, y cambia `POLITICA` en `index.html`. Después, cada cambio del texto lleva una versión nueva; el historial de Git conserva las anteriores.
 - [ ] Datos de la bujía del video confirmados con el catálogo.
 - [ ] Autorización interna de Yadas para el estudio y el uso de la marca.
 
@@ -54,7 +55,7 @@ Abre la página con `#prueba` al final de la dirección, vota, responde la encue
 - Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`
 - `visita`: solo si la persona autorizó (ver abajo)
 
-**Autorización.** Bajo el botón Enviar de la votación dice: "Al enviar, aceptas que relacionemos tu visita con tus respuestas, según nuestra política de datos". El contacto conserva su casilla. La prueba va dentro del mismo voto o contacto: `autoriza`, `autorizacion_accion` (votar o contacto), `autorizacion_version`, `autorizacion_texto` (tal como se mostró), `autorizacion_fecha` (hora del dispositivo; `timestamp` tiene la de PostHog) y `politica`. Si cambias un texto, cambia su versión en `TEXTOS`, en `index.html`.
+**Autorización.** Bajo el botón Enviar de la votación dice: "Al enviar, aceptas que relacionemos tu visita con tus respuestas, según nuestra política de datos". El contacto conserva su casilla. La prueba va dentro del mismo voto o contacto: `autoriza`, `autorizacion_accion` (votar o contacto), `autorizacion_version`, `autorizacion_texto` (tal como se mostró), `autorizacion_fecha` (hora del dispositivo; `timestamp` tiene la de PostHog), `politica` (enlace) y `politica_version`. Si cambias un texto, cambia su versión en `TEXTOS`, en `index.html`.
 
 - Desde que autoriza, el recorrido lleva `persona`, igual al `distinct_id` de sus votos, encuesta y contacto. Para ver a una persona completa, busca las `visita` de sus respuestas y los eventos con su `persona`. Así también se sabe si regresa con el mismo navegador.
 - Quien no autoriza no lleva `persona` ni `visita` en sus respuestas.
