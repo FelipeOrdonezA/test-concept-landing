@@ -8,5 +8,6 @@ window.LANDING = {
     encuesta: '01a2b927-98ed-0000-5500-5502a53ec4f8',
     contacto: '01a2b927-9b0a-0000-3538-d203555d2d69'
   },
+  desde: '2026-12-28T03:05:52Z',        // Los votos anteriores son pruebas y no cuentan en los resultados
   version: '2'
 };

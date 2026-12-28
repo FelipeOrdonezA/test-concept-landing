@@ -30,11 +30,14 @@ async function anterior() {
 async function consultar(cfg) {
   const encuesta = cfg.encuestas.votos, proyecto = String(cfg.proyecto);
   if (!/^[\w-]+$/.test(encuesta) || !/^\d+$/.test(proyecto)) throw new Error('Revisa proyecto y encuestas.votos en config.js');
+  const desde = new Date(cfg.desde || 0);
+  if (isNaN(desde)) throw new Error('Revisa la fecha desde en config.js');
   const api = cfg.host.replace(/\/$/, '').replace('.i.posthog.com', '.posthog.com');
-  // Una fila por visitante, con su último voto. Las pruebas (#prueba) quedan por fuera.
+  // Una fila por visitante, con su último voto. Las pruebas (#prueba) y lo anterior a `desde` quedan por fuera.
   const query = `SELECT argMax(toString(properties.votos), timestamp), argMax(toString(properties.tipo), timestamp)
 FROM events
 WHERE event = 'survey sent' AND properties.$survey_id = '${encuesta}' AND properties.entorno = 'real'
+  AND timestamp >= toDateTime('${desde.toISOString().slice(0, 19).replace('T', ' ')}', 'UTC')
   AND timestamp > now() - INTERVAL 180 DAY AND timestamp <= now() - INTERVAL 2 MINUTE
 GROUP BY distinct_id LIMIT 50000`;
   const r = await fetch(`${api}/api/projects/${proyecto}/query/`, {
