@@ -14,7 +14,7 @@ Mientras `config.js` esté vacío, la página funciona en modo de prueba y no en
 ## Antes de publicar
 
 - [x] Audio del video generado con el plan Starter de ElevenLabs, que incluye licencia comercial. Este repositorio es público y contiene el video.
-- [ ] Política de datos de YADAS actualizada: medición de todas las visitas sin identificarlas, encuestas, contacto comercial y uso de PostHog como proveedor.
+- [ ] Política de datos de YADAS actualizada: medición de todas las visitas sin identificarlas, unión de la visita con las respuestas al votar, encuestas, contacto comercial y uso de PostHog como proveedor. La aceptación al votar remite a ella, así que debe estar publicada antes. Guarda una copia fechada de cada versión.
 - [ ] Datos de la bujía del video confirmados con el catálogo.
 - [ ] Autorización interna de Yadas para el estudio y el uso de la marca.
 
@@ -51,11 +51,18 @@ Abre la página con `#prueba` al final de la dirección, vota, responde la encue
 
 - Votos: `votos`, `orden`, `tipo`
 - Encuesta: `enc_int`, `enc_why`, `enc_price`, `enc_sis`, `enc_sat`, `enc_mig`, `enc_nube`, `enc_conf`, `enc_tam`, `completa` (verdadero solo si respondió todas las preguntas que le corresponden)
-- Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`, `autoriza` y el texto aceptado
+- Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`
+- `visita`: solo si la persona autorizó (ver abajo)
+
+**Autorización.** Bajo el botón Enviar de la votación dice: "Al enviar, aceptas que relacionemos tu visita con tus respuestas, según nuestra política de datos". El contacto conserva su casilla. La prueba va dentro del mismo voto o contacto: `autoriza`, `autorizacion_accion` (votar o contacto), `autorizacion_version`, `autorizacion_texto` (tal como se mostró), `autorizacion_fecha` (hora del dispositivo; `timestamp` tiene la de PostHog) y `politica`. Si cambias un texto, cambia su versión en `TEXTOS`, en `index.html`.
+
+- Desde que autoriza, el recorrido lleva `persona`, igual al `distinct_id` de sus votos, encuesta y contacto. Para ver a una persona completa, busca las `visita` de sus respuestas y los eventos con su `persona`. Así también se sabe si regresa con el mismo navegador.
+- Quien no autoriza no lleva `persona` ni `visita` en sus respuestas.
+- En "¿Qué pasa con mis datos?", al final de la página, puede retirarla. Se envía `consent_withdrawn` y sus eventos siguientes ya no se unen. **Lo ya guardado no se borra solo:** si alguien lo pide con su código, borra en PostHog los eventos con ese `distinct_id` o `persona`, y los de sus `visita`.
 
 **Recorrido**, en todas las visitas y sin identificar a la persona: `landing_viewed`, `section_viewed`, `video_played`, `video_progress`, `video_completed`, `video_skipped`, `features_voted`, `software_interest`, `software_rejected`, `survey_step`, `contact_left`, `visit_summary`.
 
-El identificador de estos eventos (`visita`) es al azar, cambia cada vez que se abre la página y no se guarda en el dispositivo ni se envía con los votos, la encuesta o el contacto. Por eso no se sabe si una visita es de alguien que regresa. Límite: como `contact_left` y el contacto se envían casi al mismo tiempo, quien tenga acceso a PostHog podría relacionarlos por la hora. Quien respondió "No" al aviso anterior sigue sin medirse. Los bloqueadores de anuncios impiden parte de los envíos.
+El identificador de estos eventos (`visita`) es al azar, cambia cada vez que se abre la página y no se guarda en el dispositivo. Sin autorización no se envía con las respuestas, y no se sabe si la visita es de alguien que regresa. Quien respondió "No" al aviso anterior sigue sin medirse, salvo que después autorice. Los bloqueadores de anuncios impiden parte de los envíos.
 
 - Todos llevan `dispositivo` y `canal`.
 - `video_played` se envía aunque el video arranque solo; para saber si lo vieron, usa `video_progress`.
