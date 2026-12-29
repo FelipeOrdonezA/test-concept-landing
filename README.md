@@ -9,6 +9,7 @@ Página estática para Vercel y GitHub Pages. Los votos, la encuesta y los conta
 | `sitio/config.js` | Datos públicos de PostHog: token, número de proyecto e IDs de las encuestas |
 | `scripts/resultados.mjs` | Consulta los votos y escribe `resultados.json`, solo con conteos |
 | `vercel.json` | Publica la carpeta `sitio` en Vercel y toma `resultados.json` de GitHub Pages |
+| `.github/workflows/vercel.yml` | Publica en Vercel cada cambio de `main` |
 | `.github/workflows/publicar.yml` | Publica la página y actualiza los resultados cada 15 minutos, aproximadamente |
 
 Mientras `config.js` esté vacío, la página funciona en modo de prueba y no envía nada.
@@ -45,12 +46,13 @@ La captura automática y la grabación no aplican: la página no carga la librer
 
 ## 3. Vercel
 
-Dirección prevista: `awpsas.vercel.app`.
+Dirección: `awpsas.vercel.app`, en el proyecto `test-concept-landing` del equipo `awp`.
 
-1. En Vercel, importa este repositorio con el nombre de proyecto `awpsas`. `vercel.json` ya trae la configuración; no hacen falta variables ni claves.
-2. En **Settings > Domains**, confirma que aparece `awpsas.vercel.app`.
+`.github/workflows/vercel.yml` publica en Vercel cada cambio de `main`. Necesita el secreto `VERCEL_TOKEN` en **Settings > Secrets and variables > Actions**. Créalo en Vercel, en la configuración de tu cuenta, limitado al equipo `awp` y con fecha de vencimiento. **Nunca lo escribas en un archivo.** Cuando venza, crea otro y reemplaza el secreto.
 
-Desde entonces, cada cambio en `main` se publica solo. **No apagues GitHub Pages ni su tarea programada:** allí se calculan los resultados que muestra Vercel, y allí sigue guardado el secreto `POSTHOG_KEY`. Si cambia la dirección de GitHub Pages, cámbiala también en `vercel.json`.
+El proyecto de Vercel no debe tener otro repositorio conectado, porque los dos publicarían en la misma dirección.
+
+**No apagues GitHub Pages ni su tarea programada:** allí se calculan los resultados que muestra Vercel, y allí sigue guardado el secreto `POSTHOG_KEY`. Si cambia la dirección de GitHub Pages, cámbiala también en `vercel.json`.
 
 ## 4. Prueba
 
