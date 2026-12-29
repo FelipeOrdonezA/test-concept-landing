@@ -1,15 +1,14 @@
 # Landing: historia de Carlos
 
-Página estática para Vercel y GitHub Pages. Los votos, la encuesta y los contactos se guardan en PostHog.
+Página publicada en Vercel: https://awpsas.vercel.app. Los votos, la encuesta y los contactos se guardan en PostHog.
 
 | Archivo | Para qué sirve |
 |---|---|
 | `sitio/index.html` | La landing |
 | `sitio/politica.html` | Política de datos de este estudio, sin enlaces ni botones |
 | `sitio/config.js` | Datos públicos de PostHog: token, número de proyecto e IDs de las encuestas |
-| `scripts/resultados.mjs` | Consulta los votos y escribe `resultados.json`, solo con conteos |
-| `vercel.json` | Publica la carpeta `sitio` en Vercel y toma `resultados.json` de GitHub Pages |
-| `.github/workflows/publicar.yml` | Publica la página y actualiza los resultados cada 15 minutos, aproximadamente |
+| `api/resultados.mjs` | Consulta los votos en PostHog y responde `/resultados.json`, solo con conteos |
+| `vercel.json` | Publica la carpeta `sitio` y la consulta de resultados |
 
 Mientras `config.js` esté vacío, la página funciona en modo de prueba y no envía nada.
 
@@ -22,7 +21,7 @@ Mientras `config.js` esté vacío, la página funciona en modo de prueba y no en
 
 ## 1. PostHog
 
-Hecho el 2026-12-27: los cinco pasos (proyecto 849868, Estados Unidos), `sitio/config.js` y el secreto `POSTHOG_KEY` en GitHub.
+Hecho el 2026-12-27: los cinco pasos (proyecto 849868, Estados Unidos), `sitio/config.js` y la clave `POSTHOG_KEY`.
 
 1. Crea la cuenta y un proyecto. Anota la región (Estados Unidos o Europa), el **Project token** (`phc_...`) y el **Project ID**.
 2. En la configuración del proyecto, activa la opción para descartar la dirección IP de los visitantes.
@@ -35,24 +34,15 @@ Hecho el 2026-12-27: los cinco pasos (proyecto 849868, Estados Unidos), `sitio/c
 
 La captura automática y la grabación no aplican: la página no carga la librería de PostHog.
 
-## 2. GitHub
+## 2. Vercel
 
-1. Crea un repositorio público y sube todo el contenido, incluida la carpeta `.github`.
-2. Completa `sitio/config.js`. Esos datos pueden ser públicos.
-3. En **Settings > Secrets and variables > Actions**, crea el secreto `POSTHOG_KEY` con la clave `phx_...`. **Nunca la escribas en un archivo.**
-4. En **Settings > Pages**, elige **GitHub Actions** como origen.
-5. En **Actions**, ejecuta "Publicar landing y resultados".
+El proyecto `test-concept-landing`, del equipo `awp`, está conectado a este repositorio. Cada cambio en `main` se publica solo en `awpsas.vercel.app`. No se usan GitHub Pages, GitHub Actions ni secretos de GitHub.
 
-## 3. Vercel
+1. En el proyecto de Vercel, abre **Settings > Environment Variables** y crea `POSTHOG_KEY` con la clave `phx_...`, como variable sensible y solo para **Production**. **Nunca la escribas en un archivo.**
+2. Vuelve a publicar: una variable nueva solo aplica a las publicaciones siguientes.
+3. Abre `/resultados.json`. Debe mostrar conteos. Si responde "Resultados no disponibles", el motivo está en **Logs**, en Vercel.
 
-Dirección prevista: `awpsas.vercel.app`.
-
-1. En Vercel, importa este repositorio con el nombre de proyecto `awpsas`. `vercel.json` ya trae la configuración; no hacen falta variables ni claves.
-2. En **Settings > Domains**, confirma que aparece `awpsas.vercel.app`.
-
-Desde entonces, cada cambio en `main` se publica solo. **No apagues GitHub Pages ni su tarea programada:** allí se calculan los resultados que muestra Vercel, y allí sigue guardado el secreto `POSTHOG_KEY`. Si cambia la dirección de GitHub Pages, cámbiala también en `vercel.json`.
-
-## 4. Prueba
+## 3. Prueba
 
 Abre la página con `#prueba` al final de la dirección, vota, responde la encuesta y deja un contacto. En PostHog deben aparecer tres eventos `survey sent` con `entorno = prueba`. Las pruebas no cuentan en los resultados. Tampoco cuentan los votos anteriores a la fecha `desde` de `config.js`. Las pruebas automáticas deben cambiar `host` por un servidor local: los envíos al cerrar la página escapan a la simulación de Playwright y llegarían a PostHog como reales. Ese dispositivo queda marcado como prueba; para votar de verdad, usa otro o borra los datos del sitio.
 
@@ -94,8 +84,8 @@ Cuenta siempre el último envío de cada `distinct_id`. Una persona que edita su
 
 ## Límites que debes conocer
 
-- Los resultados pueden tardar más de 15 minutos: GitHub no garantiza la hora de las tareas programadas.
-- GitHub apaga las tareas programadas tras 60 días sin actividad en el repositorio.
+- Los resultados se consultan cuando alguien los abre y se guardan 5 minutos. Un voto puede tardar unos 10 minutos en aparecer.
+- Las versiones de prueba de Vercel (Preview) no muestran resultados, porque no tienen la clave.
 - Cada tipo de negocio aparece en el filtro solo desde 5 personas, para no revelar respuestas individuales.
 - El token es público, así que alguien podría enviar votos falsos. Revisa los datos antes de tomar decisiones.
 - La clave `phx_` puede leer todo el proyecto, incluidos los contactos. Si se filtra, elimínala de inmediato en PostHog.

@@ -4,10 +4,10 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "sitio",
+  "functions": {
+    "api/resultados.mjs": { "includeFiles": "sitio/config.js", "maxDuration": 30 }
+  },
   "rewrites": [
-    {
-      "source": "/resultados.json",
-      "destination": "https://felipeordoneza.github.io/test-concept-landing/resultados.json"
-    }
+    { "source": "/resultados.json", "destination": "/api/resultados" }
   ]
 }
