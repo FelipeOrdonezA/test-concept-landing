@@ -17,7 +17,7 @@ Mientras `config.js` esté vacío, la página funciona en modo de prueba y no en
 - [x] Audio del video generado con el plan Starter de ElevenLabs, que incluye licencia comercial. Este repositorio es público y contiene el video.
 - [ ] `sitio/politica.html` aprobada por YADAS, incluido el plazo de conservación (propuesto: 6 meses después de cerrar el estudio). **No compartas la landing antes.** Al aprobarla: quita el recuadro de pendiente, pon la versión y la fecha de vigencia, y cambia `POLITICA` en `index.html`. Después, cada cambio del texto lleva una versión nueva; el historial de Git conserva las anteriores.
 - [ ] Datos de la bujía del video confirmados con el catálogo.
-- [ ] Autorización interna de Yadas para el estudio y el uso de la marca.
+- [ ] Empresa responsable definida. Desde el 2026-12-29 la landing no nombra a Yadas, salvo en la política y sus enlaces. Al definirla: cambia `politica.html` y el enlace a la política general, al final de `index.html`.
 
 ## 1. PostHog
 
@@ -51,8 +51,8 @@ Abre la página con `#prueba` al final de la dirección, vota, responde la encue
 **Encuestas** (evento `survey sent`), siempre que la persona pulsa enviar o responde:
 
 - Votos: `votos`, `orden`, `tipo`
-- Encuesta: `enc_int`, `enc_why`, `enc_price`, `enc_sis`, `enc_sat`, `enc_mig`, `enc_nube`, `enc_conf`, `enc_tam`, `completa` (verdadero solo si respondió todas las preguntas que le corresponden)
-- Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`
+- Encuesta: `enc_int`, `enc_why`, `enc_price`, `enc_sis`, `enc_sat`, `enc_mig`, `enc_nube`, `enc_tam`, `completa` (verdadero solo si respondió todas las preguntas que le corresponden)
+- Contacto: `nombre`, `telefono`, `negocio`, `tipo`, `quiere_notificacion`, `quiere_piloto`, `quiere_contacto`, `origen` (`video` si usó el botón "Me interesa", `encuesta` si lo llenó en la tercera sección)
 - `visita`: solo si la persona autorizó (ver abajo)
 
 **Autorización.** Bajo el botón Enviar de la votación dice: "Al enviar, aceptas que relacionemos tu visita con tus respuestas, según nuestra política de datos". El contacto conserva su casilla. La prueba va dentro del mismo voto o contacto: `autoriza`, `autorizacion_accion` (votar o contacto), `autorizacion_version`, `autorizacion_texto` (tal como se mostró), `autorizacion_fecha` (hora del dispositivo; `timestamp` tiene la de PostHog), `politica` (enlace) y `politica_version`. Si cambias un texto, cambia su versión en `TEXTOS`, en `index.html`.
@@ -61,13 +61,15 @@ Abre la página con `#prueba` al final de la dirección, vota, responde la encue
 - Quien no autoriza no lleva `persona` ni `visita` en sus respuestas.
 - En "¿Qué pasa con mis datos?", al final de la página, puede retirarla. Se envía `consent_withdrawn` y sus eventos siguientes ya no se unen. **Lo ya guardado no se borra solo:** si alguien lo pide con su código, borra en PostHog los eventos con ese `distinct_id` o `persona`, y los de sus `visita`.
 
-**Recorrido**, en todas las visitas y sin identificar a la persona: `landing_viewed`, `section_viewed`, `video_played`, `video_progress`, `video_completed`, `video_skipped`, `features_voted`, `software_interest`, `software_rejected`, `survey_step`, `contact_left`, `visit_summary`.
+**Recorrido**, en todas las visitas y sin identificar a la persona: `landing_viewed`, `section_viewed`, `video_played`, `video_progress`, `video_completed`, `video_skipped`, `interest_button_shown`, `interest_clicked`, `features_voted`, `software_interest`, `software_rejected`, `survey_step`, `contact_left`, `visit_summary`.
 
 El identificador de estos eventos (`visita`) es al azar, cambia cada vez que se abre la página y no se guarda en el dispositivo. Sin autorización no se envía con las respuestas, y no se sabe si la visita es de alguien que regresa. Quien respondió "No" al aviso anterior sigue sin medirse, salvo que después autorice. Los bloqueadores de anuncios impiden parte de los envíos.
 
 - Todos llevan `dispositivo` y `canal`.
 - `video_played` se envía aunque el video arranque solo; para saber si lo vieron, usa `video_progress`.
 - `video_progress`: `porcentaje` 25, 50, 75 o 90 del video realmente reproducido. Adelantar no suma.
+- `interest_button_shown`: apareció "Me interesa", al llegar al segundo 10 del video (`INTERES`, en `index.html`). `interest_clicked`: lo tocó y se abrió el formulario; `segundo` es el punto del video. `contact_left` lleva `origen`, igual que el contacto.
+- `software_interest` también se envía cuando alguien deja sus datos desde el video: cuenta como un Sí.
 - `section_viewed`: `seccion` a la que llegó por primera vez en la visita.
 - `survey_step`: `paso` de la encuesta (la pregunta o el formulario de contacto) que vio por primera vez en la visita. No incluye la respuesta.
 - `visit_summary`: `segundos_activos`, `video_segundos`, `video_segundos_con_sonido`, `video_porcentaje`, `seccion_maxima`, `salida` (el punto exacto donde estaba al salir) y `encuesta` (el paso en que quedó la encuesta). Se envía cada vez que la página se oculta, así que una visita puede tener varios: usa el último de cada `visita`.
