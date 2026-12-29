@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Software especializado para negocios de autopartes</title>
-<meta name="description" content="Una iniciativa respaldada por YADAS WT, en validación. Mira la historia de Carlos y dinos qué necesitas primero para tu negocio de autopartes.">
+<meta name="description" content="Una iniciativa en validación. Mira la historia de Carlos y dinos qué necesitas primero para tu negocio de autopartes.">
 <meta property="og:title" content="¿Qué necesitas primero para tu negocio de autopartes?"><meta property="og:description" content="Mira la historia de Carlos y ayúdanos a decidir qué diseñar primero."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310202f'/%3E%3Cpath d='M9 9h14v14H9z' fill='%23ffc45c'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
@@ -33,6 +33,9 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 #cd{inset:0;margin:auto;width:168px;height:168px;border-radius:50%;padding:12px;background:var(--y);border-color:var(--y);box-shadow:0 0 0 200vmax #0b1723b3}
 #cd span{display:block}#cdn{font:700 5rem/.95 'Barlow Condensed',Impact,sans-serif}#cdn.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(1.5);opacity:0}}
 #cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(94%,400px);background:#0b1723e6;border-radius:12px;padding:8px 14px;text-align:center;font-weight:600;font-size:1.02rem;line-height:1.3}
+/* "Me interesa": sobre el piso del video, que casi siempre está vacío. Oscuro con borde claro, para que se vea sobre todos los fondos. Los subtítulos suben para dejarle espacio. */
+.vid #mi{inset:auto auto 14px 50%;translate:-50% 0;min-height:54px;padding:10px 30px;font-size:1.15rem;background:var(--n);color:var(--c);border:3px solid var(--c);box-shadow:0 6px 18px #0b1723a6;animation:mi .5s ease-out,mip 1.6s ease-out .5s 3}@keyframes mip{from{box-shadow:0 0 0 0 #f4efe4e6}to{box-shadow:0 0 0 22px #f4efe400}}@keyframes mi{from{opacity:0;transform:translateY(30px)}}
+#cd:not([hidden])~#mi{display:none}#mi:not([hidden])~#cap{bottom:80px}
 /* Aviso de medición: la animación dura lo mismo que AVISO, en el script. */
 #av{position:fixed;z-index:5;inset:auto 0 max(8px,env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:calc(100% - 20px);display:flex;gap:12px;align-items:center;background:var(--c);color:var(--n);border-radius:14px;padding:6px 6px 6px 14px;box-shadow:0 6px 18px #0b172366;animation:toast 2s both}
 @keyframes toast{0%,100%{opacity:0;transform:translateY(24px)}12%,88%{opacity:1;transform:none}}
@@ -47,13 +50,13 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 .side{align-content:center;gap:22px;padding:6vw max(4vw,40px) 6vw max(5vw,calc((100vw - 1120px)/2))}.side h1,.side .ex{display:block}.side h1{font-size:clamp(2.6rem,4.4vw,4rem)}.side .ex{font-size:1.2rem;max-width:32em}.bt{max-width:400px}.side small{font-size:.95rem}}
 </style>
 <header id="hero">
-<div class="vid"><video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="auto" aria-label="Video narrado: un día en el negocio de autopartes de Carlos"></video><button id="play" hidden>Ver video con sonido</button><button id="cd" aria-label="Ir a la votación" hidden><span id="cdn">3</span><span>Votar</span></button><button id="ico" aria-label="Activar sonido" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button><p id="cap" aria-hidden="true" hidden></p></div>
+<div class="vid"><video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="auto" aria-label="Video narrado: un día en el negocio de autopartes de Carlos"></video><button id="play" hidden>Ver video con sonido</button><button id="cd" aria-label="Ir a la votación" hidden><span id="cdn">3</span><span>Votar</span></button><button id="ico" aria-label="Activar sonido" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button><button id="mi" aria-haspopup="dialog" hidden>Me interesa</button><p id="cap" aria-hidden="true" hidden></p></div>
 <div class="side"><p class="ex" style="font-weight:600">Software ERP Especializado para negocios de autopartes</p>
 <h1>¿Y si existiera un software diseñado específicamente para los desafíos de tu negocio de autopartes?</h1>
 <input type="range" id="pg" min="0" max="133.6" step="0.1" value="0" autocomplete="off" aria-label="Adelantar o devolver el video">
 <div id="av" role="status" aria-label="Aviso de medición" hidden><p>Medimos el uso de esta página, sin tu nombre ni cookies. <a href="politica.html" target="_blank" rel="noopener">Ver política</a></p><button class="pri" id="avx">Entendido</button></div>
 <div class="bt"><button id="snd" hidden>Activar sonido</button><button class="pri" id="skip">Saltar video</button></div>
-<small>Una iniciativa respaldada por YADAS WT. Actualmente en validación.</small></div>
+<small>Una iniciativa actualmente en validación.</small></div>
 </header>
 
 <style>
@@ -123,7 +126,7 @@ html{scroll-snap-type:y mandatory}#hero,.band{scroll-snap-align:start;scroll-sna
 <label for="lt">Teléfono o WhatsApp<input id="lt" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
 <label for="lb">Nombre del negocio<input id="lb" name="organization" autocomplete="organization" maxlength="100"></label></div>
 <fieldset><legend>Tipo de negocio</legend><div id="ty"></div></fieldset>
-<label class="ck" for="lc"><input id="lc" type="checkbox"><span id="lct">Autorizo a YADAS WT a usar estos datos, junto con mi visita y mis respuestas, para contactarme sobre esta iniciativa de software, según su <a id="lp" href="politica.html" target="_blank" rel="noopener">política de tratamiento de datos</a>.</span></label>
+<label class="ck" for="lc"><input id="lc" type="checkbox"><span id="lct">Autorizo el uso de estos datos, junto con mi visita y mis respuestas, para contactarme sobre esta iniciativa de software, según la <a id="lp" href="politica.html" target="_blank" rel="noopener">política de tratamiento de datos</a>.</span></label>
 <p id="le" role="alert"></p><div class="lb"><button type="button" id="lno">Ahora no</button><button class="pri" id="ls">Enviar</button></div></form><div class="quiz" id="quiz" tabindex="-1" aria-live="polite"></div></div></section>
 
 <style>
@@ -133,8 +136,7 @@ footer{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;justify-content:spac
 </style>
 <section class="band"><div class="in"><h2 style="margin-bottom:14px">Preguntas frecuentes</h2>
 <details><summary>¿Ya puedo comprar el software?</summary><p>No. La iniciativa está en validación.</p></details>
-<details><summary>¿Quién la respalda?</summary><p>Es una iniciativa respaldada por YADAS WT.</p></details>
-<details><summary>¿Tendría que comprarle solo a YADAS?</summary><p>La propuesta contempla libertad para comprar a otros proveedores.</p></details>
+<details><summary>¿Tendría que comprarle a un solo proveedor?</summary><p>No. La propuesta contempla libertad para comprar a distintos proveedores.</p></details>
 <details><summary>¿Qué pasa con mis datos?</summary><p>Medimos las visitas sin identificarte. Si envías tu calificación o nos dejas tus datos, relacionamos tu visita con tus respuestas para entender qué necesita cada negocio. Puedes retirar esa autorización cuando quieras.</p><p id="rem" role="status" hidden></p><button id="ret" hidden>Retirar mi autorización</button></details>
 <footer><p>Software en evaluación. Todavía no está disponible para contratación.</p><button id="again">Volver a ver el video</button><p class="pol"><a href="politica.html" target="_blank" rel="noopener">Política de datos de este estudio</a><a href="https://yadas.co/terms-and-conditions#politica-de-tratamiento-de-datos" target="_blank" rel="noopener">Política general de tratamiento de datos de YADAS</a></p></footer></div></section>
 
@@ -143,8 +145,10 @@ dialog{border:0;border-radius:22px;padding:0;width:min(480px,calc(100vw - 24px))
 .dl{padding:22px;display:grid;gap:16px}.dh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.dh .ic{width:64px;height:64px;background:#fff}.dl p{font-size:1.1rem}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dl"><div class="dh"><svg class="ic" viewBox="0 0 48 48" id="di" aria-hidden="true"></svg><h3 id="dt"></h3></div><p id="dd"></p><button class="pri" id="x">Cerrar</button></div></dialog>
+<dialog id="cm" aria-labelledby="lh"><button id="cmx" type="button" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div id="cmf"></div><div class="dl" id="cmo" hidden><h3 id="cmt" tabindex="-1">¡Gracias por tu interés!</h3><p>Recibimos tus datos.</p><button class="pri" id="cmv">Seguir viendo el video</button></div></dialog>
 <dialog id="tp" aria-labelledby="tph"><div class="dl"><h3 id="tph">¿Qué tipo de negocio tienes?</h3><div id="tpo"></div><p style="font-size:.95rem">Guardamos tu calificación y el tipo de negocio para calcular los resultados.</p></div></dialog>
 <style>
+#cm{overscroll-behavior:contain}#cmx{position:absolute;z-index:1;top:10px;right:10px;width:44px;min-height:44px;padding:0;border-color:transparent;display:grid;place-items:center}#cm .quiz{border-radius:0;min-height:0}#cm h3{padding-right:40px;outline:0}
 #tpo{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tpo button:last-child{grid-column:1/-1;border-color:transparent;text-decoration:underline}
 </style>
 <script src="config.js"></script>
@@ -174,7 +178,7 @@ const c=[['whatsapp','WhatsApp'],['facebook','Facebook'],['instagram','Instagram
 // Autorización (S.con): solo existe desde que la persona envía su calificación o autoriza al dejar sus datos. Desde ahí el recorrido lleva
 // "persona", el mismo identificador de sus respuestas, y las respuestas llevan "visita". Sin autorización, ninguno de los dos se envía.
 // Si cambia un texto de aceptación, cambia aquí su versión. POLITICA es la versión de politica.html: debe coincidir con la que muestra esa página.
-const POLITICA='borrador-1',TEXTOS={votar:'votar-1',contacto:'contacto-1'},acepta=(k,el)=>({autoriza:true,autorizacion_accion:k,autorizacion_version:TEXTOS[k],autorizacion_texto:el.textContent.trim(),autorizacion_fecha:new Date().toISOString(),politica:el.querySelector('a').href,politica_version:POLITICA});
+const POLITICA='borrador-1',TEXTOS={votar:'votar-1',contacto:'contacto-2'},acepta=(k,el)=>({autoriza:true,autorizacion_accion:k,autorizacion_version:TEXTOS[k],autorizacion_texto:el.textContent.trim(),autorizacion_fecha:new Date().toISOString(),politica:el.querySelector('a').href,politica_version:POLITICA});
 const autoriza=a=>{S.con=a;delete S.baja;save();$('av').hidden=true;verRetiro()},verRetiro=()=>{$('ret').hidden=!S.con;if(S.con)$('rem').hidden=true};
 // Al retirarla, la visita sigue con otro identificador, para que lo que venga después no quede unido a la persona. Si el aviso no llega, se reintenta al volver.
 const retiro=async()=>{if(S.baja&&await post('consent_withdrawn',S.baja)){delete S.baja;save()}};
@@ -194,8 +198,10 @@ let wait=false; // true mientras se reproduce en silencio solo porque el navegad
 const setWait=w=>{wait=w;$('snd').classList.toggle('pri',w);$('ico').classList.toggle('mid',w)},ask=()=>{$('play').hidden=false};
 const start=()=>{$('play').hidden=true;setWait(false);v.muted=false;v.play().then(label).catch(e=>{if(e.name!='NotAllowedError')return ask();setWait(true);v.muted=true;v.play().then(label).catch(ask)})};
 // Va en la portada y no en document, porque Safari en iPhone no envía a document los toques sobre elementos no interactivos.
-$('hero').addEventListener('click',e=>{if(!wait||v.ended||e.target.closest('#skip,#cd,#play,a'))return;if(!e.target.closest('#pg'))v.currentTime=0;start()});
+$('hero').addEventListener('click',e=>{if(!wait||v.ended||e.target.closest('#skip,#cd,#play,#mi,a'))return;if(!e.target.closest('#pg'))v.currentTime=0;start()});
 $('skip').onclick=()=>{ev('video_skipped',{segundo:Math.round(v.currentTime)});toFunc()};$('play').onclick=start;v.onclick=()=>{if(!$('play').hidden)start()};$('snd').onclick=$('ico').onclick=()=>{if(wait)return;v.muted=!v.muted;v.play().catch(()=>{});label()};
+// "Me interesa" sale en este segundo del video y se queda. No vuelve a salir a quien ya dejó sus datos.
+const INTERES=10,verMi=()=>{if(S.lead||!$('mi').hidden)return;$('mi').hidden=false;ev('interest_button_shown')};
 // Segundos distintos que se reprodujeron: adelantar no suma y repetir no cuenta dos veces.
 const vistos=new Set(),oidos=new Set(),HITOS=[25,50,75,90];let antes=0;
 const porc=()=>Math.min(100,Math.round(vistos.size/Math.floor(v.duration||133.6)*100));
@@ -206,13 +212,13 @@ const seek=t=>{stopCd();v.currentTime=Math.min(Math.max(t,0),v.duration||133.6);
 $('pg').oninput=()=>seek(+$('pg').value);
 $('pg').onkeydown=e=>{const k={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(k){e.preventDefault();seek(v.currentTime+k)}};
 v.onloadedmetadata=bar;bar();
-v.ontimeupdate=()=>{bar();medir();const c=v.muted&&CAP.findLast(c=>v.currentTime>=c[0]-.1&&v.currentTime<c[1]+.25);$('cap').hidden=!c;if(c)$('cap').textContent=c[2]};
+v.ontimeupdate=()=>{bar();medir();if(v.currentTime>=INTERES)verMi();const c=v.muted&&CAP.findLast(c=>v.currentTime>=c[0]-.1&&v.currentTime<c[1]+.25);$('cap').hidden=!c;if(c)$('cap').textContent=c[2]};
 // Al terminar: cuenta 3, 2, 1 y baja; un clic baja de inmediato.
 v.onended=()=>{ev('video_completed',{video_porcentaje:porc()});if(scrollY>=innerHeight/2||document.querySelector('dialog[open]'))return;stopCd();$('cap').hidden=true;let n=3;const c=$('cdn'),show=()=>{c.textContent=n;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
 $('cd').hidden=false;show();tick=setInterval(()=>{if(--n)show();else toFunc()},1000)};
 let played=false;v.onplay=()=>{stopCd();if(!played){played=true;ev('video_played')}};$('cd').onclick=toFunc;
 // El video se pausa al salir de la portada y continúa al volver.
-new IntersectionObserver(([e])=>{if(e.intersectionRatio<.2){stopCd();v.pause()}else if(v.ended){if($('cd').hidden)$('play').hidden=false}else if(v.currentTime>0&&v.paused&&$('play').hidden)v.play().catch(()=>{$('play').hidden=false})},{threshold:[0,.2]}).observe($('hero'));
+new IntersectionObserver(([e])=>{if(e.intersectionRatio<.2){stopCd();v.pause()}else if(v.ended){if($('cd').hidden)$('play').hidden=false}else if(v.currentTime>0&&v.paused&&$('play').hidden&&!$('cm').open)v.play().catch(()=>{$('play').hidden=false})},{threshold:[0,.2]}).observe($('hero'));
 // La rueda salta de sección en sección; las más altas que la pantalla se recorren antes de saltar.
 const SEC=[...document.querySelectorAll('#hero,.band')];let lock=0,cap=0,hold=0;
 // Sección en pantalla: la que cruza el centro. La primera vez que se llega a cada una queda registrada.
@@ -310,7 +316,6 @@ sis:['¿Con qué manejas hoy tu negocio?',['Un software contable o administrativ
 sat:['¿Qué tan satisfecho estás con esa forma de trabajar?',['Muy satisfecho','Satisfecho','Poco satisfecho','Nada satisfecho']],
 mig:['Si un software cubre lo que necesitas, ¿cambiarías poco a poco lo que usas hoy?',['Sí','Tal vez','No']],
 nube:['¿Usarías un software en la nube, al que entras por internet desde cualquier equipo?',['Sí','Tal vez','No']],
-conf:['¿Cuánta confianza te da que Yadas respalde este software?',['Mucha','Alguna','Poca','Ninguna']],
 tam:['¿Cuántas personas trabajan en tu negocio?',['Solo yo','De 2 a 10','De 11 a 50','Más de 50']],};
 // Precio: barra de 0 a 500.000 en pasos de 50.000. No hay valor hasta que la persona la toca, para no sugerir una respuesta.
 const cop=n=>n==0?'Solo si fuera gratis':'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.')+(n==500000?' o más':'')+' al mes';
@@ -324,7 +329,7 @@ const flush=keep=>{if(!S.dirty)return;S.dirty=false;save();const l=steps().filte
 const answer=(k,v)=>{S.a[k]=v;if(k=='int'&&v=='Sí')delete S.a.why;S.dirty=!!S.a.int;save()};
 // Resumen de la visita: se envía cada vez que la página se oculta o se cierra. Cuenta el último de cada visita.
 let activo=0,desde=document.hidden?null:performance.now(),ultimo='';
-const salida=()=>sec==1?(sent?'Resultados de la votación':nr()?'Votación: calificó sin enviar':'Votación: sin calificar'):sec==2?(!S.a.int?'¿Te interesa saber más?':form?'Formulario de contacto':Q[qk]&&pend()!='end'?'Encuesta: '+Q[qk][0]:'Encuesta terminada'):NOM[sec];
+const salida=()=>$('cm').open&&!S.lead?'Formulario de contacto (video)':sec==1?(sent?'Resultados de la votación':nr()?'Votación: calificó sin enviar':'Votación: sin calificar'):sec==2?(!S.a.int?'¿Te interesa saber más?':form?'Formulario de contacto':Q[qk]&&pend()!='end'?'Encuesta: '+Q[qk][0]:'Encuesta terminada'):NOM[sec];
 const resumen=()=>{if(desde!==null){activo+=performance.now()-desde;desde=null}const r={salida:salida(),encuesta:!S.a.int?'Sin empezar':form||pend()!='end'?paso():'Completa',seccion_maxima:NOM[Math.max(...llego)],video_segundos:vistos.size,video_segundos_con_sonido:oidos.size,video_porcentaje:porc()},k=JSON.stringify([r,Math.round(activo/1000)]);if(k==ultimo)return;ultimo=k;ev('visit_summary',{...r,segundos_activos:Math.round(activo/1000)},true)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'){flush(true);resumen()}else desde=performance.now()});addEventListener('pagehide',resumen);addEventListener('pageshow',()=>{if(desde===null&&!document.hidden)desde=performance.now()});
 const ARROW='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 4v17M5 13.500l8 8 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -345,16 +350,23 @@ else if(n>0){qk=nextK(qk);quiz()}else if(n){const l=steps(),i=qk=='end'?l.length
 // Formulario de contacto
 $('ty').innerHTML=KIND.map(k=>`<label><input type="radio" name="ty" value="${k}" required><span>${k}</span></label>`).join('');
 const fill=()=>{$('le').textContent='';const r=S.t&&[...$('lf').querySelectorAll('[name=ty]')].find(x=>x.value==S.t);if(r)r.checked=true};
-$('lno').onclick=()=>{S.noLead=true;save();form=false;quiz();go()};
+// El formulario es uno solo: "Me interesa" lo lleva al modal y, al cerrarlo, vuelve a la encuesta con lo que la persona haya escrito.
+$('mi').onclick=()=>{stopCd();v.pause();ev('interest_clicked',{segundo:Math.round(v.currentTime)});fill();$('cmf').append($('lf'));$('lf').hidden=$('cmf').hidden=false;$('cmo').hidden=true;$('cm').showModal();$('cm').scrollTop=0;$('lh').focus({preventScroll:true})};
+$('cmx').onclick=$('cmv').onclick=()=>$('cm').close();
+$('cm').onclose=()=>{$('quiz').before($('lf'));$('le').textContent='';quiz();if(v.ended)$('play').hidden=false;else if($('play').hidden)v.play().then(label).catch(()=>{$('play').hidden=false})};
+$('lno').onclick=()=>{if($('cm').open)return $('cm').close();S.noLead=true;save();form=false;quiz();go()};
 if(form)fill();quiz();paint();
 $('lf').onsubmit=async e=>{e.preventDefault();const tel=$('lt').value.replace(/[^\d+]/g,''),bad=(m,el)=>{$('le').textContent=m;el.focus()};
 const W={notificar:$('w1').checked,piloto:$('w2').checked,contactar:$('w3').checked};if(!Object.values(W).some(Boolean))return bad('Elige al menos una opción de la lista.',$('w1'));
 if(!$('ln').value.trim())return bad('Escribe tu nombre.',$('ln'));if(tel.replace(/\D/g,'').length<10||tel.length>16)return bad('Revisa el teléfono: debe tener al menos 10 números.',$('lt'));
 if(!$('lb').value.trim())return bad('Escribe el nombre de tu negocio.',$('lb'));const t=$('lf').querySelector('[name=ty]:checked');if(!t)return bad('Elige el tipo de negocio.',$('ty').querySelector('input'));
 if(!$('lc').checked)return bad('Marca la autorización para poder contactarte.',$('lc'));
-const con=acepta('contacto',$('lct'));$('ls').disabled=true;$('ls').textContent='Enviando…';const ok=await survey('contacto',Object.entries({notificar:'Quiere ser notificado',piloto:'Quiere participar en el piloto',contactar:'Quiere que lo contacten'}).filter(([k])=>W[k]).map(x=>x[1]).join('; '),{nombre:$('ln').value.trim(),telefono:tel,negocio:$('lb').value.trim(),tipo:t.value,quiere_notificacion:W.notificar,quiere_piloto:W.piloto,quiere_contacto:W.contactar,...con,visita:VISITA});
+const con=acepta('contacto',$('lct')),origen=$('cm').open?'video':'encuesta';$('ls').disabled=true;$('ls').textContent='Enviando…';const ok=await survey('contacto',Object.entries({notificar:'Quiere ser notificado',piloto:'Quiere participar en el piloto',contactar:'Quiere que lo contacten'}).filter(([k])=>W[k]).map(x=>x[1]).join('; '),{nombre:$('ln').value.trim(),telefono:tel,negocio:$('lb').value.trim(),tipo:t.value,quiere_notificacion:W.notificar,quiere_piloto:W.piloto,quiere_contacto:W.contactar,origen,...con,visita:VISITA});
 const free=()=>{$('ls').disabled=false;$('ls').textContent='Enviar'};if(!ok){free();return bad(''+(ON?'No pudimos enviar tus datos. Revisa tu conexión o desactiva el bloqueador de anuncios e intenta de nuevo.':'Versión de prueba: tus datos no se enviaron.')+'',$('ls'))}
-const newKind=S.t!==t.value;S.lead=true;S.t=t.value;save();if(!S.con)autoriza(con);ev('contact_left');if(newKind&&S.sent=='ph')vote();free();$('lf').reset();const was=form;form=false;quiz();if(was)go()};
+const newKind=S.t!==t.value;S.lead=true;S.t=t.value;save();if(!S.con)autoriza(con);ev('contact_left',{origen});$('mi').hidden=true;if(newKind&&S.sent=='ph')vote();free();$('lf').reset();
+// Desde el video, dejar los datos equivale a responder Sí: la encuesta sigue directo en las preguntas.
+if(origen=='video'){if(S.a.int=='Sí'){form=false;quiz()}else pick('Sí');if($('cm').open){$('cmf').hidden=true;$('cmo').hidden=false;$('cmt').focus()}return}
+const was=form;form=false;quiz();if(was)go()};
 
 }
 </script></body></html>
