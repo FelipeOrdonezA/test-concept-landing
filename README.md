@@ -1,6 +1,6 @@
 # Landing: historia de Carlos
 
-Página estática para GitHub Pages. Los votos, la encuesta y los contactos se guardan en PostHog.
+Página estática para Vercel y GitHub Pages. Los votos, la encuesta y los contactos se guardan en PostHog.
 
 | Archivo | Para qué sirve |
 |---|---|
@@ -8,6 +8,7 @@ Página estática para GitHub Pages. Los votos, la encuesta y los contactos se g
 | `sitio/politica.html` | Política de datos de este estudio, sin enlaces ni botones |
 | `sitio/config.js` | Datos públicos de PostHog: token, número de proyecto e IDs de las encuestas |
 | `scripts/resultados.mjs` | Consulta los votos y escribe `resultados.json`, solo con conteos |
+| `vercel.json` | Publica la carpeta `sitio` en Vercel y toma `resultados.json` de GitHub Pages |
 | `.github/workflows/publicar.yml` | Publica la página y actualiza los resultados cada 15 minutos, aproximadamente |
 
 Mientras `config.js` esté vacío, la página funciona en modo de prueba y no envía nada.
@@ -42,7 +43,16 @@ La captura automática y la grabación no aplican: la página no carga la librer
 4. En **Settings > Pages**, elige **GitHub Actions** como origen.
 5. En **Actions**, ejecuta "Publicar landing y resultados".
 
-## 3. Prueba
+## 3. Vercel
+
+Dirección prevista: `awpsas.vercel.app`.
+
+1. En Vercel, importa este repositorio con el nombre de proyecto `awpsas`. `vercel.json` ya trae la configuración; no hacen falta variables ni claves.
+2. En **Settings > Domains**, confirma que aparece `awpsas.vercel.app`.
+
+Desde entonces, cada cambio en `main` se publica solo. **No apagues GitHub Pages ni su tarea programada:** allí se calculan los resultados que muestra Vercel, y allí sigue guardado el secreto `POSTHOG_KEY`. Si cambia la dirección de GitHub Pages, cámbiala también en `vercel.json`.
+
+## 4. Prueba
 
 Abre la página con `#prueba` al final de la dirección, vota, responde la encuesta y deja un contacto. En PostHog deben aparecer tres eventos `survey sent` con `entorno = prueba`. Las pruebas no cuentan en los resultados. Tampoco cuentan los votos anteriores a la fecha `desde` de `config.js`. Las pruebas automáticas deben cambiar `host` por un servidor local: los envíos al cerrar la página escapan a la simulación de Playwright y llegarían a PostHog como reales. Ese dispositivo queda marcado como prueba; para votar de verdad, usa otro o borra los datos del sitio.
 

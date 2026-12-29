@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "sitio",
+  "rewrites": [
+    {
+      "source": "/resultados.json",
+      "destination": "https://felipeordoneza.github.io/test-concept-landing/resultados.json"
+    }
+  ]
+}
